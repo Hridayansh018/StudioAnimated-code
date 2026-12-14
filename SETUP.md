@@ -2,7 +2,7 @@
 
 This gets a fresh Windows PC (macOS/Linux notes included) ready to make videos with StudioAnimated. It takes about 30–60 minutes, mostly downloads.
 
-> Every command below is meant for **Git Bash** on Windows (it comes with Git). PowerShell works for most of them too, but the engines' `./py` helper scripts need Bash.
+> Commands work in **PowerShell** or **Git Bash** on Windows. Every video is made with the one engine, `animation skill/loreline25d/`.
 
 ---
 
@@ -12,10 +12,8 @@ This gets a fresh Windows PC (macOS/Linux notes included) ready to make videos w
 |---|---|---|---|
 | **Git** (with Git Bash) | any recent | everything | https://git-scm.com/download/win |
 | **Python** | 3.11+ (3.13 tested) | all `tools/*.py`, audio | https://www.python.org/downloads/ (tick *Add python.exe to PATH*) |
-| **Node.js** | 20+ (LTS) | all engines, Remotion, Playwright | https://nodejs.org or `winget install Schniz.fnm` then `fnm install --lts` |
+| **Node.js** | 20+ (LTS) | the engine (Playwright + Chromium draw the frames) | https://nodejs.org or `winget install Schniz.fnm` then `fnm install --lts` |
 | **ffmpeg** | 7+ (9.0 tested) | rendering, mixing, QC | `winget install Gyan.FFmpeg` |
-| **Blender** | 4.2+ (5.3 tested) | blender25d engine only | https://www.blender.org/download/ (default install path is detected automatically) |
-| **Google Chrome** | any | Remotion rendering | https://www.google.com/chrome/ |
 
 Close and reopen your terminal after installing, then check:
 
@@ -28,7 +26,7 @@ ffmpeg -version
 
 All four must print a version. If `node` says *command not found* and you installed it with fnm, add `eval "$(fnm env --use-on-cd)"` to `~/.bashrc` and reopen Git Bash.
 
-**macOS:** `brew install git python node ffmpeg` plus Blender from blender.org. **Linux:** use your package manager, with Blender from blender.org.
+**macOS:** `brew install git python node ffmpeg`. **Linux:** use your package manager.
 
 ---
 
@@ -45,27 +43,19 @@ cd StudioAnimated-code
 
 ## 3. Python packages
 
-The command-line tools need nothing extra. The engines' audio synth needs **numpy** and **scipy**:
+The command-line tools need nothing extra. The engine's music and sound-effect synth needs **numpy** and **scipy**:
 
 ```bash
 python -m pip install --user numpy scipy
 ```
 
-> Why `python -I`? Every repo tool is run as `python -I tools/...`. The `-I` (isolated) flag stops stray files in the current folder from being loaded as modules, so they need no third-party packages. The engines' `./py` helper runs **without** `-I` so it can see numpy/scipy.
+> Why `python -I`? Every repo tool is run as `python -I tools/...`. The `-I` (isolated) flag stops stray files in the current folder from being loaded as modules, so they need no third-party packages. `make.py audio` runs `audio/audio.py` **without** `-I` so it can see numpy/scipy.
 
 ---
 
 ## 4. Node packages
 
-**Remotion engine** (only if you use it):
-
-```bash
-cd template
-npm install
-cd ..
-```
-
-**The other engines** need nothing up front: `tools/new_2d_animation.py` runs `npm install` and installs Playwright + Chromium inside each new project automatically.
+Nothing up front: `tools/new_2d_animation.py` runs `npm install` and installs Playwright + Chromium inside each new project automatically. (Only if you maintain an old Remotion episode: `cd template && npm install`.)
 
 ---
 
@@ -82,60 +72,33 @@ Only needed if your videos have narration.
 Every voice run is estimated first and needs the owner's approval:
 
 ```bash
-python -I tools/make_vo.py projects/<series>/<episode> --dry     # free: words + credit estimate
-python -I tools/gate.py approve projects/<series>/<episode> vo_credits --note "ok to spend"
+python -I tools/make_vo.py projects/<slug>-loreline25d --dry     # free: words + credit estimate
+# → show the estimate to the owner and wait for a clear yes, then:
+python -I tools/make_vo.py projects/<slug>-loreline25d           # generate
+python -I tools/make_vo.py projects/<slug>-loreline25d --post    # speed + [PAUSE] silences
+python -I tools/make_vo.py projects/<slug>-loreline25d --join    # audio/vo.mp3 + src/15_vo.js (timed captions)
 ```
 
 ---
 
 ## 6. Make your first project
 
-### A. Blender 2.5D (default for Loreline story episodes)
-
 ```bash
-python -I tools/new_2d_animation.py night-test --skill blender25d
-cd projects/night-test-blender25d
-python -I tools/make.py check        # finds node, ffmpeg, Blender; checks the cast bible
+python -I tools/new_2d_animation.py night-test        # -> projects/night-test-loreline25d/ (a working 14 s example)
+cd projects/night-test-loreline25d
+python -I tools/make.py check                         # node, ffmpeg, playwright, cast bible, likeness, script style
+python -I tools/make.py all                           # render the example once: build/night-watch.mp4 + QA
 ```
 
-Then follow `animation skill/blender25d/SKILL.md`:
+Open `build/night-watch.html` in a browser (it plays with sound; arrow keys step frames) or watch `build/night-watch.mp4`. Then follow `animation skill/loreline25d/SKILL.md` to replace the example with your story:
 
-1. Fill `cast/CAST_BIBLE.md` (every row; canon characters follow [docs/CANON_LIKENESS.md](docs/CANON_LIKENESS.md)). Put reference images in `cast/refs/`.
-2. `python -I tools/make.py cast`: character sheets in `build/cast/`. **Gate G1: get approval.**
-3. Write shots in `rig/20_episode.js` and `blender/shots/`.
-4. `python -I tools/make.py stills --pct 50`: preview sheet in `build/stills/sheet.jpg`. **Gate G2: get approval.**
-5. `python -I tools/make.py all`: the full render (slow: run it in the background). **Gate G3: QA must say `clean`.**
+1. Write `script_v1.md` (the Loreline voice: `docs/stages/S03_SCRIPT.md`). **Get approval.**
+2. Fill `cast/CAST_BIBLE.md` (every row; canon characters follow [docs/CANON_LIKENESS.md](docs/CANON_LIKENESS.md)). Put reference images in `cast/refs/`.
+3. Build the characters in `src/08_cast.js`, then `python -I tools/make.py cast`: sheets and the body lab in `build/cast/` and `build/qa/`. **Gate G1: get approval.**
+4. Build the sets and shots in `src/20_shots.js` (timing in `src/beats.json`), then `python -I tools/make.py stills`. **Gate G2: get approval.**
+5. Optional voice-over (section 5), then `python -I tools/make.py all`. **Gate G3: QA must say `clean`.**
 
-If Blender isn't found, pass `--blender "C:\path\to\blender.exe"` or set `BLENDER`.
-
-### B. Cinematic 2D or Storybook / Explainer
-
-```bash
-python -I tools/new_2d_animation.py straw-hat --skill cinematic     # or --skill animation
-cd projects/straw-hat-cinematic
-node build.mjs                    # bundles src/ into one self-contained HTML file
-node render.mjs --design          # character / element design sheet → get approval
-node render.mjs --stills          # preview stills
-./py audio/audio.py build/audio.wav   # music + sound effects
-node render.mjs                   # the MP4, plus build/review/contact-*.jpg
-```
-
-Read the engine's `SKILL.md` first (`animation skill/cinematic/SKILL.md` or `animation skill/animation/SKILL.md`).
-
-### C. Remotion 12-stage (existing Remotion episodes)
-
-```bash
-python -I tools/new_project.py born_in_lore ep02_example "Working Title" --format 16:9 --lang en --minutes 10
-python -I tools/gate.py plan projects/born_in_lore/ep02_example    # word target, sections
-```
-
-Then work through `docs/stages/S01_TOPIC.md` … `S12_PACKAGE.md`. Run `python -I tools/gate.py <stage> <episode>` after each stage. The render is:
-
-```bash
-python -I tools/render_sections.py projects/born_in_lore/ep02_example --dry
-python -I tools/render_sections.py projects/born_in_lore/ep02_example --clean
-python -I tools/gate.py render projects/born_in_lore/ep02_example
-```
+Quick previews while you work: `node build.mjs` then `node render.mjs --stills 1,4.5,9` (any times, in seconds). Draft renders: `python -I tools/make.py render --scale 0.5`.
 
 ---
 
@@ -145,8 +108,8 @@ python -I tools/gate.py render projects/born_in_lore/ep02_example
 |---|---|---|
 | Python tools compile | `python -I -m py_compile tools/*.py` | no output |
 | Picture QC runs | `python -I tools/video_qc.py <any.mp4> --out qc_test` | a PASS/FAIL line plus `qc_test/hook_sheet.jpg` |
-| Remotion compiles | `cd template && npx tsc --noEmit` | no errors |
-| Blender found | `python -I tools/make.py check` (inside a blender25d project) | `ok  blender …` |
+| Engine works | `python -I tools/make.py all` (inside a new project) | `QA: clean` and `build/night-watch.mp4` |
+| Body rig is sound | `python -I tools/make.py cast` | `0 problem(s)` and `sweep scan: clean` |
 
 ---
 
@@ -155,10 +118,9 @@ python -I tools/gate.py render projects/born_in_lore/ep02_example
 | Problem | Fix |
 |---|---|
 | `node: command not found` in Git Bash | Reopen the terminal; with fnm, add `eval "$(fnm env --use-on-cd)"` to `~/.bashrc` |
-| `ModuleNotFoundError: numpy` | `python -m pip install --user numpy scipy`. Don't run the engines' audio with `-I`; use `./py`. |
-| `Blender not found` | `--blender "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"` or set `BLENDER` |
+| `ModuleNotFoundError: numpy` | `python -m pip install --user numpy scipy`. Run sound through `make.py audio` (it calls Python without `-I`). |
 | `REFUSED: … already exists` | `new_2d_animation.py` never overwrites a project; pick a new slug |
-| Remotion render times out | Always use `render_sections.py` (section by section), not one long render |
+| `MISSING playwright` | Inside the project: `npm install` then `npx playwright install chromium` |
 | `./py: bad interpreter` / `\r` errors | The file has Windows line endings; the repo's `.gitattributes` keeps LF, so re-checkout it with `git checkout -- <file>` |
 | Line-ending warnings on `git add` | Harmless: git stores LF internally |
 

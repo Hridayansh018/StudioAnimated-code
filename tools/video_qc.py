@@ -14,7 +14,7 @@ Checks, measured by ffmpeg signalstats on a 192 px wide greyscale copy of every 
 Detector logic adapted from win4r/video-director scripts/qa_video.py (MIT); rewritten for this pipeline.
 
 Usage:
-  python -I tools/video_qc.py <mp4> [--episode projects/<series>/<ep>] [--t0 S --t1 S] [--out DIR]
+  python -I tools/video_qc.py <mp4> [--episode <project dir>] [--t0 S --t1 S] [--out DIR]
 """
 import argparse
 import json
@@ -286,8 +286,28 @@ def make_sheets(mp4: Path, out_dir: Path, dur: float, w: int, h: int) -> dict:
     return {k: str(p) for k, p in (("hook", hook), ("phone", phone)) if p.exists()}
 
 
+def beats_plan(beats: Path) -> tuple[dict, dict]:
+    """(plan, cfg) from a Loreline 2.5D project's src/beats.json: shots[].at (+ optional "in": "dissolve"/"dip"
+    for a soft transition), flashes[] (planned flash / hit times), video_qc {} (overrides)."""
+    b = json.loads(beats.read_text(encoding="utf-8"))
+    shots = sorted(b.get("shots", []), key=lambda s: s.get("at", 0))
+    plan = {
+        "hard_cuts": [s["at"] for s in shots if s.get("at", 0) > 0 and not s.get("in")],
+        "soft": [(s["at"], s["in"]) for s in shots if s.get("at", 0) > 0 and s.get("in")],
+        "flashes": sorted(float(t) for t in b.get("flashes", [])),
+        "n_shots": len(shots),
+    }
+    cfg = dict(b.get("video_qc", {}))
+    if b.get("fadeIn", 0) > 0:
+        cfg.setdefault("allow_dark_open", True)  # the engine fades in from black on purpose
+    return (plan if shots else None), cfg
+
+
 def episode_plan(ep: Path) -> tuple[dict, dict]:
-    """(plan, cfg) for an episode dir, or ({...empty}, {}) when no shot files exist."""
+    """(plan, cfg) for an episode dir, or ({...empty}, {}) when no shot files exist.
+    A Loreline 2.5D project (src/beats.json) is read from its beats.json instead."""
+    if (ep / "src" / "beats.json").exists():
+        return beats_plan(ep / "src" / "beats.json")
     vj = ep / "video.json"
     vcfg = json.loads(vj.read_text(encoding="utf-8")) if vj.exists() else {}
     name = vcfg.get("episode") or ep.name
@@ -311,7 +331,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("mp4")
-    ap.add_argument("--episode", help="projects/<series>/<ep> (reads video.json + shots_sNN.tsx plan)")
+    ap.add_argument("--episode", help="project dir: a Loreline 2.5D project (src/beats.json) or projects/<series>/<ep> (video.json + shots_sNN.tsx)")
     ap.add_argument("--t0", type=float, help="clip start in global episode seconds (section clips)")
     ap.add_argument("--t1", type=float)
     ap.add_argument("--out", help="directory for hook/phone sheets + report.json")

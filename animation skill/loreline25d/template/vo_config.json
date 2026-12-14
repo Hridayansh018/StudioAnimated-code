@@ -1,0 +1,6 @@
+{
+  "voice": "",
+  "speed": "1.0",
+  "post": { "target_wpm": 175, "max_pause": 0.6, "keep_pause": 0.35, "section_gap": 0.6 },
+  "spell": {}
+}

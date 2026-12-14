@@ -1,18 +1,18 @@
 # StudioAnimated Agent Operating Rules
 
-Read `SKILL.md`, `visuals.md`, and the active episode's `NEXT_STEPS.md` before starting work.
+Read `SKILL.md` (which points to `animation skill/loreline25d/SKILL.md`) before starting work. For legacy Remotion episodes, also read `visuals.md` and the episode's `NEXT_STEPS.md`.
 
-## Engine Routing (No Conflicts Between Kits)
-- **Default for 2D Animations (`animation skill/`):** For all new 2D animation requests, use `animation skill/` instead of the Remotion `template/` kit:
-  - **2D Hand-Drawn / Cel-Shaded / Anime (`animation skill/cinematic/`):** Default for 2D stories, character scenes, and painterly/cel animations (`animation skill/cinematic/SKILL.md`).
-  - **3D/WebGL Storybook & Explainers (`animation skill/animation/`):** Use for Storybook 3D-in-2D stories and animated explainers (`animation skill/animation/SKILL.md`).
-  - **Blender 2.5D (`animation skill/blender25d/`):** Default for Loreline story episodes that need real sets with depth, camera moves through space, light beams, haze and depth of field (motion-comic night look). Flat cel characters from the canvas rig act on cards inside Blender sets. Read `animation skill/blender25d/SKILL.md` and its hard rules: `references/character_rules.md` (C1–C12), `references/animation_rules.md` (A1–A18), `references/look.md` (L1–L9). Fill `cast/CAST_BIBLE.md` first (canon likeness, C2 + `docs/CANON_LIKENESS.md`). Gates: G1 cast sheets approved, G2 stills approved, G3 `tools/make.py qa` clean. Head turns must never pop (C9).
-  - **Scaffolding (Windows-safe):** Run `python -I tools/new_2d_animation.py <slug> --skill cinematic|animation|blender25d` (creates `projects/<slug>-<skill>/`, never overwrites Remotion `template/`). For blender25d the build is `python -I tools/make.py check|cast|stills|all` instead of `build.mjs`/`render.mjs`.
-  - **Build & Render:** `node build.mjs` -> `node render.mjs --design` / `--stills ...` -> `node render.mjs` (outputs self-contained `.html`, `.mp4`, and `build/review/contact-*.jpg`).
-  - **Voiceover (Optional):** If voiceover is requested, use `tools/tts_ai33.py` / `tools/make_vo.py` (`--dry` + owner approval first) and mix via `tools/mix_audio.py` or `audio/audio.py`.
-- **Remotion 12-Stage Kit (`template/` + `tools/gate.py`):** Applies ONLY when explicitly building or maintaining a Remotion 12-stage episode (`projects/<series>/<episode>/` with `video.json` + `template/src/episodes/<episode>/`). Do not mix `animation skill/` JS files into `template/src/` or Remotion rules into `animation skill/` projects.
+## Engine Routing (one engine)
+- **Every new video uses the Loreline 2.5D engine: `animation skill/loreline25d/`.** Games, anime, films, books and original stories all go through it. Read `animation skill/loreline25d/SKILL.md` and its hard rules first: `references/character_rules.md` (C1–C12), `references/animation_rules.md` (A1–A18), `references/look.md` (L1–L9), `docs/CANON_LIKENESS.md` (L1–L7) and `docs/stages/S03_SCRIPT.md` (narration voice, `[PAUSE]` and `[ASIDE]` humour).
+  - **What it makes:** flat cel-shaded characters drawn in code (turning 3D-projected head, 19 expressions, lip sync, a human-proportioned body with IK knees, rolling feet, real hands and a foot-placed walk) acting inside flat painted sets built from depth layers, with a parallax camera, depth of field, haze and glowing lights. Each story gets its own sets in `src/20_shots.js` (`defineSet`).
+  - **Scaffold:** `python -I tools/new_2d_animation.py <slug>` creates `projects/<slug>-loreline25d/` (never overwrites).
+  - **Build:** `python -I tools/make.py check | cast | stills | audio | render | qa | all`, run from the project folder.
+  - **Gates:** G1 cast sheets plus a clean body lab and sweep scan (owner approves). G2 stills (owner approves). G3 `make.py qa` reports `clean` (pop scan, picture QC via `tools/video_qc.py`, −14 LUFS ±1 and true peak ≤ −1 dBTP). Head turns must never pop (C9), and limbs never break or slide (C10, A8, A9).
+  - **Voice-over (optional):** `python -I tools/make_vo.py <project> --dry`, then the owner's approval for the credits, then run it without a flag, then `--post` and `--join`. `--join` writes `audio/vo.mp3` and `src/15_vo.js` (timed captions). `make.py audio` ducks the music under the voice.
+- **Archived (reference only, never for new work):** `archive/engines/` holds the old cinematic, animation (storybook) and blender25d engines and their test projects. `archive/remotion/` holds the old Remotion skill doc.
+- **Legacy Remotion 12-stage kit (`template/` + `tools/gate.py`):** kept only to maintain episodes that already exist under `projects/<series>/<episode>/` with `video.json` (for example `born_in_lore/ep01_kratos`). Do not start new videos with it. The rules below that name Remotion files (`template/src/...`, `ShotDef`, `render_sections.py`, `still_qa`) apply only to that maintenance work; the shared safety rules (3 Canon Likeness, 4 Credits & Keys) apply everywhere.
 
-## Non-Negotiable Rules (Remotion 12-Stage Episodes & Shared Safety)
+## Non-Negotiable Rules (Legacy Remotion Episodes; rules 3 and 4 apply everywhere)
 1. **12-Stage Gate Discipline:** Scaffold every new video with `python -I tools/new_project.py ...`. Do not skip stages or bypass `tools/gate.py` (`topic -> research -> script -> vo -> cast -> shots -> assets -> still_qa -> scenes -> render -> srt -> package`).
 2. **Code-Rendered Visuals Only:** Never call external AI image generators (Muse/Hark). All characters, props, environments, and VFX are written in code and rendered via Remotion: shared kit in `template/src/` (`figures.tsx`, `kit.tsx`, `vfx.tsx`, `live.tsx`, `look.tsx`), per-video cast/sets/scenes/data in `template/src/episodes/<episode>/`.
 3. **Canonical Character Fidelity + Born in Lore Limbs:**

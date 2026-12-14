@@ -1,0 +1,23 @@
+{
+  "title": "Night Watch",
+  "duration": 14,
+  "fps": 30,
+  "fadeIn": 0.6,
+  "fadeOut": 0.8,
+  "shots": [
+    { "name": "s01_street", "at": 0 },
+    { "name": "s02_close", "at": 8 }
+  ],
+  "cues": {
+    "stop": 5.3,
+    "noise": 5.62,
+    "scare": 8.9,
+    "line1": 10.1,
+    "cat": 11.7,
+    "line2": 12.9
+  },
+  "narration": [
+    [0.8, 4.6, "Eli Navarro. Rookie deputy. First night shift, alone."],
+    [5.9, 7.8, "And then... a sound behind him. [PAUSE] Naturally."]
+  ]
+}

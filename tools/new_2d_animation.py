@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Scaffold a new 2D/WebGL animation project from `animation skill/` on Windows/macOS/Linux.
+"""Scaffold a new Loreline 2.5D video project (the one engine: animation skill/loreline25d).
 
 Usage:
-    python -I tools/new_2d_animation.py <slug> [--skill cinematic|animation|blender25d] [--out <dir>] [--no-install] [--dry]
+    python -I tools/new_2d_animation.py <slug> [--out <dir>] [--no-install] [--dry]
+
+Creates projects/<slug>-loreline25d/ from animation skill/loreline25d/template (never overwrites a folder).
+The older engines (cinematic, animation, blender25d) are archived in archive/engines/ and are not scaffolded any more.
 """
 import argparse
 import shutil
@@ -11,7 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_ROOT = ROOT / "animation skill"
+ENGINE = "loreline25d"
+TEMPLATE = ROOT / "animation skill" / ENGINE / "template"
 
 
 def check_tool(cmd: list[str]) -> bool:
@@ -23,40 +27,29 @@ def check_tool(cmd: list[str]) -> bool:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Scaffold a 2D animation project from animation skill/")
-    ap.add_argument("slug", help="Project folder slug (e.g. my-story)")
-    ap.add_argument(
-        "--skill",
-        choices=["cinematic", "animation", "blender25d"],
-        default="cinematic",
-        help="Which animation skill template to use (default: cinematic for 2D animations)",
-    )
-    ap.add_argument("--out", help="Custom destination folder (default: projects/<slug>-<skill>)")
+    ap = argparse.ArgumentParser(description="Scaffold a Loreline 2.5D video project")
+    ap.add_argument("slug", help="Project folder slug (e.g. leon-cleaner)")
+    ap.add_argument("--skill", choices=[ENGINE], default=ENGINE, help=argparse.SUPPRESS)  # old flag, one choice left
+    ap.add_argument("--out", help=f"Custom destination folder (default: projects/<slug>-{ENGINE})")
     ap.add_argument("--no-install", action="store_true", help="Skip npm/playwright installation")
     ap.add_argument("--dry", action="store_true", help="Print actions without creating files")
     args = ap.parse_args()
 
-    src = SKILL_ROOT / args.skill / "template"
-    if not src.exists():
-        sys.exit(f"ERROR: Template not found at {src}")
-
-    dest = Path(args.out).resolve() if args.out else (ROOT / "projects" / f"{args.slug}-{args.skill}")
-    # Refuse ANY existing non-empty folder: blender25d projects have no src/beats.json, so a file-specific
-    # check let a re-run copy the template over rig/, cast/ and episode.json.
+    if not TEMPLATE.exists():
+        sys.exit(f"ERROR: Template not found at {TEMPLATE}")
+    dest = Path(args.out).resolve() if args.out else (ROOT / "projects" / f"{args.slug}-{ENGINE}")
     if dest.exists() and any(dest.iterdir()):
         sys.exit(f"REFUSED: {dest} already exists and is not empty; will not overwrite. Pick a new slug or --out.")
 
-    print(f"skill : {args.skill}")
-    print(f"source: {src}")
+    print(f"engine: {ENGINE}")
+    print(f"source: {TEMPLATE}")
     print(f"target: {dest}")
-
     if args.dry:
         return
 
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(src, dest, dirs_exist_ok=True)
+    shutil.copytree(TEMPLATE, dest, ignore=shutil.ignore_patterns("node_modules", "build", "__pycache__"))
 
-    # Verify required tools
     for tool_name, cmd in [("node", ["node", "--version"]), ("ffmpeg", ["ffmpeg", "-version"])]:
         if not check_tool(cmd):
             print(f"WARNING: {tool_name} not found on PATH.")
@@ -65,41 +58,24 @@ def main():
         npm_cmd = "npm.cmd" if sys.platform == "win32" else "npm"
         npx_cmd = "npx.cmd" if sys.platform == "win32" else "npx"
         subprocess.run([npm_cmd, "install", "--silent", "--no-audit", "--no-fund"], cwd=dest, check=True)
-        has_pw = subprocess.run(
-            ["node", "-e", "require('playwright')"],
-            cwd=dest,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        ).returncode == 0
-        if not has_pw:
-            print("Installing playwright + chromium...")
-            subprocess.run([npm_cmd, "install", "--silent", "--no-audit", "--no-fund", "-D", "playwright"], cwd=dest, check=True)
-            subprocess.run([npx_cmd, "playwright", "install", "chromium"], cwd=dest, check=True)
+        subprocess.run([npx_cmd, "playwright", "install", "chromium"], cwd=dest, check=True)
 
-    has_audio_deps = check_tool([sys.executable, "-I", "-c", "import numpy, scipy"])
-    if not has_audio_deps:
-        print("NOTE: Python numpy/scipy not found; install them if using audio/audio.py.")
+    # audio/audio.py runs with plain `python` (numpy + scipy may live in the user site, which -I hides)
+    py = shutil.which("python") or shutil.which("python3") or sys.executable
+    if not check_tool([py, "-c", "import numpy, scipy"]):
+        print("NOTE: numpy/scipy not found; `pip install numpy scipy` before `make.py audio`.")
 
     print(f"\nReady: {dest}")
-    if args.skill == "blender25d":
-        print("Next: fill cast/CAST_BIBLE.md, then edit episode.json, rig/08_cast.js, rig/20_episode.js, blender/shots/*.py")
-        print(f"  cd \"{dest}\"")
-        print("  python -I tools/make.py check      # tools + Blender found")
-        print("  python -I tools/make.py cast       # cast sheets + glitch sweep (approve before shots)")
-        print("  python -I tools/make.py stills     # layers + 3 Blender stills per shot")
-        print("  python -I tools/make.py all        # full render, composite, QA, final MP4")
-        return
-    if args.skill == "cinematic":
-        print("Next: edit src/beats.json, src/10_example.js (or 05_*.js/10_*.js), audio/audio.py")
-    else:
-        print("Next: edit src/beats.json, src/story.js, audio/audio.py")
-    print("Build & preview:")
+    print("The template is a working example (\"Night Watch\", 14 s). Replace it with your story, in this order:")
+    print("  1. cast/CAST_BIBLE.md   canon likeness rows (docs/CANON_LIKENESS.md), refs in cast/refs/")
+    print("  2. script_v1.md          narration with [PAUSE] and [ASIDE] beats (docs/stages/S03_SCRIPT.md)")
+    print("  3. src/08_cast.js        your characters (palette, hair, torso) on the shared face + body rig")
+    print("  4. src/20_shots.js       sets (defineSet) and shots; src/beats.json timing; audio/audio.py sound")
     print(f"  cd \"{dest}\"")
-    print("  python -I audio/audio.py build/audio.wav   # optional synthesized score/SFX")
-    print("  node build.mjs")
-    print("  node render.mjs --design                  # optional design sheet")
-    print("  node render.mjs --stills 1,4.5,9          # quick PNG stills + sheet.jpg")
-    print("  node render.mjs                           # full MP4 + build/review/contact-*.jpg")
+    print("  python -I tools/make.py check     # tools, cast bible, likeness, script style")
+    print("  python -I tools/make.py cast      # G1: cast sheets + pop sweep -> owner approves")
+    print("  python -I tools/make.py stills    # G2: first/middle/last frame per shot -> owner approves")
+    print("  python -I tools/make.py all       # audio -> render -> qa (G3 must say clean)")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ Usage:
     python -I tools/make_vo.py projects/<series>/<episode>           # generate missing parts (cached task IDs)
     python -I tools/make_vo.py projects/<series>/<episode> --post    # ffmpeg atempo + silence trim -> audio/parts_post/
     python -I tools/make_vo.py projects/<series>/<episode> --join    # join -> audio/vo.mp3 + template/public/voice.mp3
+A Loreline 2.5D project folder (has src/beats.json) works the same way; --join then writes audio/vo.mp3 and
+src/15_vo.js (timed narration captions) instead of touching the Remotion template/.
 """
 import json
 import re
@@ -230,10 +232,14 @@ def join_parts(vdir: Path, cfg: dict | None = None):
     got = dur_s(out_mp3)
     if abs(got - expected) > 0.5:
         sys.exit(f"join length {got:.2f}s != expected {expected:.2f}s (parts + gaps); check the part files")
-    pub = ROOT / "template" / "public"
-    pub.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(out_mp3, pub / "voice.mp3")
-    print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s) & copied to {pub / 'voice.mp3'}")
+    engine = (vdir / "src" / "beats.json").exists()  # a Loreline 2.5D project (animation skill/loreline25d)
+    if engine:
+        print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s)")
+    else:
+        pub = ROOT / "template" / "public"
+        pub.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(out_mp3, pub / "voice.mp3")
+        print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s) & copied to {pub / 'voice.mp3'}")
 
     # Keep the non-spoken [SFX:/VFX:/CAM:] cues with approximate VO times so template/src/episodes/<episode>/cues.json
     # can be authored from them (snap each to its exact impact frame there).
@@ -254,6 +260,9 @@ def join_parts(vdir: Path, cfg: dict | None = None):
     (vdir / "audio" / "script_cues.json").write_text(json.dumps(cues, indent=2), encoding="utf-8")
     print(f"{len(cues)} script cue(s) -> {vdir / 'audio' / 'script_cues.json'}")
 
+    if engine:
+        write_engine_captions(vdir, files, starts, cfg)
+        return
     # Lip-sync envelope for the scenes (kit.voiceMouth)
     cfg_v = load_json_safe(vdir / "video.json")
     ep_src = ROOT / "template" / "src" / "episodes" / (cfg_v.get("episode") or vdir.name)
@@ -261,6 +270,50 @@ def join_parts(vdir: Path, cfg: dict | None = None):
     rms_out = ep_src / "rms.json"
     subprocess.run([sys.executable, "-I", str(ROOT / "template" / "tools" / "make_rms.py"),
                     str(out_mp3), str(rms_out), "--offset", str(offset)], check=True)
+
+
+def write_engine_captions(vdir: Path, files: list, starts: dict, cfg: dict):
+    """Loreline 2.5D: narration captions timed to the joined VO -> src/15_vo.js (const VO = [{s, e, t}, ...]).
+    Each section's sentences share its speech time by word count, skipping the silences (so [PAUSE] gaps stay empty)."""
+    by_num = {num: text for num, _, text in parse_parts(vdir)}
+    out = []
+    for f in files:
+        text = by_num.get(f.stem)
+        if text is None:
+            continue
+        spoken = spoken_text(text, cfg.get("spell", {}))
+        sents = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", " ".join(spoken.split())) if x.strip()]
+        if not sents:
+            continue
+        total = dur_s(f)
+        sil = audio_qc.silences(f, -38.0, 0.18)
+        segs, t = [], 0.0
+        for a, b in sil:
+            if a > t + 0.05:
+                segs.append((t, a))
+            t = b
+        if total > t + 0.05:
+            segs.append((t, total))
+        speech = sum(b - a for a, b in segs) or total
+        segs = segs or [(0.0, total)]
+
+        def wall(x: float) -> float:  # speech-only time -> time inside the part
+            acc = 0.0
+            for a, b in segs:
+                if acc + (b - a) >= x:
+                    return a + (x - acc)
+                acc += b - a
+            return total
+        words = [len(x.split()) for x in sents]
+        W, cum = sum(words), 0
+        for sent, w in zip(sents, words):
+            a, cum = cum, cum + w
+            s0, s1 = wall(speech * a / W + 1e-3), wall(speech * cum / W)
+            out.append({"s": round(starts[f.stem] + s0, 2), "e": round(starts[f.stem] + s1 + 0.25, 2), "t": sent})
+    dst = vdir / "src" / "15_vo.js"
+    dst.write_text("'use strict';\n// written by tools/make_vo.py --join: narration captions timed to audio/vo.mp3 (do not edit by hand)\n"
+                   f"const VO = {json.dumps(out, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
+    print(f"{len(out)} caption line(s) -> {dst}")
 
 
 def load_json_safe(p: Path) -> dict:
