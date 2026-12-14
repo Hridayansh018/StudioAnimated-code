@@ -1,0 +1,294 @@
+{
+  "section": 6,
+  "title": "V · Bingo",
+  "start": 300.51,
+  "end": 369.6,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 300.69,
+      "e": 301.85,
+      "t": "Rural Spain.",
+      "cues": [
+        "TR: whip",
+        "AGE: 27",
+        "YEAR: 2004",
+        "SOURCE: Resident Evil 4 · 2023"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 301.85,
+      "e": 303.62,
+      "t": "You're twenty-seven years old.",
+      "cues": [
+        "MAP-PIN: rural Spain / the village",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 303.62,
+      "e": 305.26,
+      "t": "New look, as well.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 305.26,
+      "e": 307.7,
+      "t": "A brown leather jacket with a fur collar.",
+      "cues": [
+        "KEY: THE JACKET"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 307.7,
+      "e": 307.35,
+      "t": "Iconic.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 307.35,
+      "e": 308.72,
+      "t": "Fragile.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 308.72,
+      "e": 309.74,
+      "t": "More on that later.",
+      "cues": [
+        "KEY: ICONIC. FRAGILE.",
+        "INV+: jacket",
+        "FACE: Leon smug"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 309.74,
+      "e": 312.91,
+      "t": "Two local police officers drive you to the village.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 312.91,
+      "e": 316.49,
+      "t": "Neither of them survives the morning.",
+      "cues": [
+        "FACE: Leon sad",
+        "PAUSE 0.8"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 316.49,
+      "e": 317.29,
+      "t": "The villagers aren't ordinary villagers.",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 317.29,
+      "e": 320.24,
+      "t": "They're Ganados, controlled by parasites called Las Plagas.",
+      "cues": [
+        "LABEL: Ganados / infected villagers",
+        "FACE: Leon determined",
+        "PORTRAITS: Villager; Villager; Chainsaw guy"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 320.24,
+      "e": 325.06,
+      "t": "They come at you with pitchforks, axes, and in one case, a chainsaw.",
+      "cues": [
+        "SFX: chainsaw",
+        "KEY: ...AND A CHAINSAW",
+        "HUD: Threat 85",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 12,
+      "s": 325.06,
+      "e": 327.03,
+      "t": "Then a church bell rings.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 327.03,
+      "e": 328.42,
+      "t": "Every single villager stops and walks away.",
+      "cues": [
+        "KEY: THE BELL RINGS",
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 328.42,
+      "e": 330.83,
+      "t": "You ask the obvious question.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 330.83,
+      "e": 331.09,
+      "t": "Where's everyone going?",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 331.09,
+      "e": 332.53,
+      "t": "Bingo?",
+      "cues": [
+        "BUBBLE: \"Bingo?\"",
+        "FACE: Leon skeptical talk",
+        "ASIDE: bingo card with one stamp"
+      ]
+    },
+    {
+      "i": 17,
+      "s": 332.53,
+      "e": 333.83,
+      "t": "The village chief is Bitores Mendez.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 333.83,
+      "e": 337.35,
+      "t": "He's roughly the height of a door frame.",
+      "cues": [
+        "FACE: Mendez angry",
+        "FACE: Leon shocked",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 337.35,
+      "e": 337.99,
+      "t": "Then he gets taller.",
+      "cues": [
+        "LABEL: Bitores Mendez / village chief, still growing",
+        "KEY: THEN HE GETS TALLER"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 337.99,
+      "e": 340.7,
+      "t": "You find Ashley locked in a church.",
+      "cues": [
+        "FACE: Ashley scared",
+        "FACE: Leon tender"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 340.7,
+      "e": 342.84,
+      "t": "From now on you'll hear two words a lot.",
+      "cues": [
+        "BUBBLE: \"Leon, help!\"",
+        "FACE: Ashley scared talk"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 342.84,
+      "e": 347.7,
+      "t": "A former cult researcher, Luis Sera, joins your side.",
+      "cues": [
+        "KEY: + LUIS SERA (ex-cult)"
+      ]
+    },
+    {
+      "i": 23,
+      "s": 347.7,
+      "e": 347.26,
+      "t": "Bad news.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 347.26,
+      "e": 352.15,
+      "t": "The cult has put a Plaga in Ashley, and in you.",
+      "cues": [
+        "FACE: Leon pain",
+        "FACE: Ashley sad",
+        "PAUSE 0.6"
+      ]
+    },
+    {
+      "i": 25,
+      "s": 352.15,
+      "e": 355.8,
+      "t": "Inventory check: one jacket, one parasite, zero backup.",
+      "cues": [
+        "KEY: ZERO BACKUP",
+        "FACE: Leon tired",
+        "ASIDE: inventory screen with a parasite icon",
+        "CTA"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 355.8,
+      "e": 356.96,
+      "t": "Quick pause, agent.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 356.96,
+      "e": 359.62,
+      "t": "Who should we be born as next?",
+      "cues": [
+        "KEY: WHO'S NEXT?",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 28,
+      "s": 359.62,
+      "e": 361.45,
+      "t": "Drop a name in the comments.",
+      "cues": []
+    },
+    {
+      "i": 29,
+      "s": 361.45,
+      "e": 364.68,
+      "t": "And if you've made it this far,",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 364.68,
+      "e": 367.61,
+      "t": "a like and a subscribe keep this whole operation running.",
+      "cues": []
+    },
+    {
+      "i": 31,
+      "s": 367.61,
+      "e": 369.31,
+      "t": "Now, back to the village.",
+      "cues": [
+        "FACE: Leon smug"
+      ]
+    }
+  ]
+}

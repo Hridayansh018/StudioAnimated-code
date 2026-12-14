@@ -1,0 +1,235 @@
+{
+  "section": 8,
+  "title": "VII · Overtime",
+  "start": 436.58,
+  "end": 490.79,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 436.8,
+      "e": 439.77,
+      "t": "They do not give you a week off.",
+      "cues": [
+        "TR: dip",
+        "TIMELAPSE: age 28 → 34 / 2005 → 2011",
+        "KEY: NO WEEK OFF",
+        "PAUSE 0.5"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 439.77,
+      "e": 443.75,
+      "t": "Normally, a federal agent sees a single disaster in a whole career.",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 443.75,
+      "e": 446.03,
+      "t": "You get roughly a disaster a year.",
+      "cues": [
+        "RECEIPT: 2005 airport outbreak; 2006 White House hack; 2011 civil war, Plagas included; vacation days used: 0",
+        "KEY: ONE DISASTER A YEAR"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 446.03,
+      "e": 447.48,
+      "t": "Two thousand five.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 447.48,
+      "e": 450.13,
+      "t": "A virus attack at Harvardville Airport.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 450.13,
+      "e": 451.47,
+      "t": "And Claire is there.",
+      "cues": [
+        "MAP-PIN: Harvardville Airport / outbreak, 2005",
+        "SOURCE: Degeneration · 2008",
+        "COUNT: Outbreaks survived 3"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 451.47,
+      "e": 452.99,
+      "t": "Two thousand six.",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 452.99,
+      "e": 453.79,
+      "t": "Somebody hacks the White House.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 453.79,
+      "e": 455.16,
+      "t": "You get the call.",
+      "cues": [
+        "NEWS: Capitol Ledger / WHITE HOUSE HACKED",
+        "SOURCE: Infinite Darkness · 2021",
+        "COUNT: Outbreaks survived 4"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 455.16,
+      "e": 456.56,
+      "t": "Two thousand eleven.",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 456.56,
+      "e": 458.14,
+      "t": "You're with the D.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 458.14,
+      "e": 459.86,
+      "t": "S.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 459.86,
+      "e": 459.07,
+      "t": "O.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 459.07,
+      "e": 462.2,
+      "t": "now, the Division of Security Operations.",
+      "cues": [
+        "LABEL: D.S.O. / Division of Security Operations",
+        "SOURCE: Damnation · 2012"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 462.2,
+      "e": 463.73,
+      "t": "They send you into the Eastern Slav Republic,",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 463.73,
+      "e": 467.06,
+      "t": "a country in the middle of a civil war.",
+      "cues": [
+        "KEY: A CIVIL WAR (plus Plagas)",
+        "COUNT: Outbreaks survived 5"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 467.06,
+      "e": 468.8,
+      "t": "Your boss orders you out.",
+      "cues": [
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 17,
+      "s": 468.8,
+      "e": 470.93,
+      "t": "You hang up and walk the other way.",
+      "cues": [
+        "KEY: YOU HANG UP",
+        "ASIDE: phone hung up mid-sentence"
+      ]
+    },
+    {
+      "i": 18,
+      "s": 470.93,
+      "e": 472.84,
+      "t": "Is that insubordination?",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 472.84,
+      "e": 473.9,
+      "t": "Lowkey, yes.",
+      "cues": [
+        "KEY: INSUBORDINATION (lowkey)",
+        "ASIDE: shrug badge over Leon"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 473.9,
+      "e": 474.8,
+      "t": "And Ada shows up again.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 474.8,
+      "e": 479.19,
+      "t": "She has a sixth sense for your worst weeks.",
+      "cues": [
+        "KEY: ADA. AGAIN."
+      ]
+    },
+    {
+      "i": 22,
+      "s": 479.19,
+      "e": 482.1,
+      "t": "Somewhere in these years, you stop being the rookie.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 482.1,
+      "e": 483.9,
+      "t": "You're scary good at this now.",
+      "cues": [
+        "KEY: SCARY GOOD"
+      ]
+    },
+    {
+      "i": 24,
+      "s": 483.9,
+      "e": 485.47,
+      "t": "And the man who hired you?",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 485.47,
+      "e": 488.64,
+      "t": "Adam Benford is now President of the United States.",
+      "cues": [
+        "KEY: PRESIDENT BENFORD"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 488.64,
+      "e": 490.48,
+      "t": "Next stop, his big speech.",
+      "cues": [
+        "KEY: THE BIG SPEECH"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "section": 3,
+  "title": "Ten Years a Slave, One Night a God",
+  "start": 273.69,
+  "end": 406.01,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 273.69,
+      "e": 276.64,
+      "t": "Ten years pass, and the nightmares never soften.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 276.64,
+      "e": 279.68,
+      "t": "Every night when you try to sleep on the rolling deck of a trireme",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 279.68,
+      "e": 282.86,
+      "t": "or beside a dying campfire, the temple smoke returns.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 282.86,
+      "e": 285.02,
+      "t": "You hear Calliope's small gasp.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 285.02,
+      "e": 286.81,
+      "t": "You feel Lysandra's cold fingers slipping from your wrist.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 286.81,
+      "e": 291.22,
+      "t": "To escape the visions, you throw yourself into impossible labors for the gods of Olympus.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 291.22,
+      "e": 292.65,
+      "t": "You slay the Hydra in stormy seas.",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 292.65,
+      "e": 294.85,
+      "t": "You carve through undead legions in Athens.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 294.85,
+      "e": 298.71,
+      "t": "Athena whispers in your ear that if you perform one final service and destroy",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 298.71,
+      "e": 302.07,
+      "t": "the rogue Ares, Olympus will wash away your sins.",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 302.07,
+      "e": 305.49,
+      "t": "You cling to that promise like a drowning man clinging to driftwood.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 305.49,
+      "e": 308.59,
+      "t": "To kill an immortal god, you must cross the Desert of Lost Souls,",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 308.59,
+      "e": 310.63,
+      "t": "climb the chained back of the Titan Cronos,",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 310.63,
+      "e": 312.7,
+      "t": "and survive the deadly traps of Pandora's Temple.",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 312.7,
+      "e": 316.97,
+      "t": "You bleed across spinning blades, haul stone blocks through poisoned chambers,",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 316.97,
+      "e": 319.92,
+      "t": "and die—literally impaled by a pillar thrown by Ares from miles away.",
+      "cues": [
+        "VFX: ScreenCrack",
+        "SFX: stone_smash"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 319.92,
+      "e": 321.8,
+      "t": "Even Hades cannot hold you.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 321.8,
+      "e": 324.65,
+      "t": "You climb back out of the Underworld along hanging chains,",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 324.65,
+      "e": 327.23,
+      "t": "clawing your way into daylight through sheer spite.",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 327.23,
+      "e": 329.48,
+      "t": "Inside the temple's final vault, you pry open Pandora's Box.",
+      "cues": [
+        "VFX: DivineBloom",
+        "SFX: magic_swell"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 329.48,
+      "e": 331.12,
+      "t": "Ancient power surges through your veins,",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 331.12,
+      "e": 335.25,
+      "t": "swelling your frame to the size of a Titan.",
+      "cues": []
+    },
+    {
+      "i": 22,
+      "s": 335.25,
+      "e": 339.31,
+      "t": "You stride into burning Athens and clash with Ares blade for blade across shattered marble.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 339.31,
+      "e": 342.47,
+      "t": "He traps you in a dark illusion where shadowy clones of yourself rush to",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 342.47,
+      "e": 344.09,
+      "t": "murder Lysandra and Calliope all over again.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 344.09,
+      "e": 348.04,
+      "t": "You wrap your own battered arms around your family in that nightmare,",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 348.04,
+      "e": 351.99,
+      "t": "letting the blades shred your back just to shield them a few more seconds.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 351.99,
+      "e": 355.16,
+      "t": "When Ares strips your stolen weapons away,",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 355.16,
+      "e": 359.47,
+      "t": "you seize the massive Bridge Blade of Athens and drive it straight through his chest.",
+      "cues": [
+        "VFX: FlashPop",
+        "SFX: heavy_impact"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 359.47,
+      "e": 361.24,
+      "t": "Ares explodes into ash and silence.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 361.24,
+      "e": 364.99,
+      "t": "You drop to your knees, breathing hard, waiting for Athena to keep her word.",
+      "cues": []
+    },
+    {
+      "i": 31,
+      "s": 364.99,
+      "e": 369.37,
+      "t": "She appears in golden light and tells you gently that your sins are forgiven—yet",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 369.37,
+      "e": 371.62,
+      "t": "the nightmares remain locked inside your skull.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 371.62,
+      "e": 374.1,
+      "t": "No god can erase what you did.",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 374.1,
+      "e": 374.54,
+      "t": "They only wanted Ares dead.",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 374.54,
+      "e": 378.88,
+      "t": "Broken and hollow, you walk up to the cliffs overlooking the Aegean Sea and",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 378.88,
+      "e": 382.5,
+      "t": "step off the edge, letting gravity pull you toward the rocks below.",
+      "cues": [
+        "CAM: SlowZoomOut"
+      ]
+    },
+    {
+      "i": 37,
+      "s": 382.5,
+      "e": 384.67,
+      "t": "Yet the gods refuse to let you die.",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 384.67,
+      "e": 388.42,
+      "t": "Athena lifts you out of the churning water and leads you up the marble",
+      "cues": []
+    },
+    {
+      "i": 39,
+      "s": 388.42,
+      "e": 392.31,
+      "t": "stairs of Mount Olympus to sit on Ares's empty throne.",
+      "cues": []
+    },
+    {
+      "i": 40,
+      "s": 392.31,
+      "e": 394.31,
+      "t": "You are crowned the new God of War.",
+      "cues": []
+    },
+    {
+      "i": 41,
+      "s": 394.31,
+      "e": 397.08,
+      "t": "You wear golden armor and command armies from the clouds,",
+      "cues": []
+    },
+    {
+      "i": 42,
+      "s": 397.08,
+      "e": 398.36,
+      "t": "yet inside your chest, nothing changed.",
+      "cues": []
+    },
+    {
+      "i": 43,
+      "s": 398.36,
+      "e": 402.05,
+      "t": "You are still the ash-covered Spartan in the burning temple,",
+      "cues": []
+    },
+    {
+      "i": 44,
+      "s": 402.05,
+      "e": 405.74,
+      "t": "only now you have divine fire at your fingertips and nobody left to love.",
+      "cues": []
+    }
+  ]
+}

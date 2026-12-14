@@ -1,0 +1,348 @@
+{
+  "section": 2,
+  "title": "The Oath of Blood",
+  "start": 140.2,
+  "end": 272.19,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 140.2,
+      "e": 144.73,
+      "t": "Years of brutal campaigns harden you into Sparta's youngest and most feared general.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 144.73,
+      "e": 147.29,
+      "t": "You march at the front of phalanxes that never break.",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 147.29,
+      "e": 151.58,
+      "t": "You sleep in armor, drink sour wine, and measure your worth in conquered banners.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 151.58,
+      "e": 153.97,
+      "t": "Yet even a weapon needs a place to set itself down.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 153.97,
+      "e": 157.94,
+      "t": "For you, that place is your wife, Lysandra, and your infant daughter, Calliope.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 157.94,
+      "e": 161.62,
+      "t": "When Calliope is stricken with a deadly Spartan plague,",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 161.62,
+      "e": 164.7,
+      "t": "you defy Spartan law, trek across cursed wastelands to claim the Ambrosia of Asclepius,",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 164.7,
+      "e": 166.44,
+      "t": "and bring her back from death's edge.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 166.44,
+      "e": 170.83,
+      "t": "For a fleeting season, your hands know how to be gentle.",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 170.83,
+      "e": 174.76,
+      "t": "Then the Barbarian hordes of King Alrik corner your army on a blood-soaked plain.",
+      "cues": [
+        "VFX: ScreenCrack",
+        "SFX: war_horn"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 174.76,
+      "e": 176.28,
+      "t": "Your shield wall collapses.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 176.28,
+      "e": 177.06,
+      "t": "Spears shatter against iron breastplates.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 177.06,
+      "e": 179.9,
+      "t": "Arrows blacken the sun, and your Spartans fall around you until you are knocked",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 179.9,
+      "e": 183.18,
+      "t": "to your knees in the mud,",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 183.18,
+      "e": 185.44,
+      "t": "looking up at a massive barbarian warhammer swinging down toward your skull.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 185.44,
+      "e": 187.05,
+      "t": "You have no army left.",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 187.05,
+      "e": 188.6,
+      "t": "You have no escape.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 188.6,
+      "e": 192.58,
+      "t": "Pride is worthless when your throat is about to be crushed.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 192.58,
+      "e": 194.26,
+      "t": "So you scream into the clouds,",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 194.26,
+      "e": 196.4,
+      "t": "offering the only currency you still own: your soul.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 196.4,
+      "e": 199.63,
+      "t": "You cry out to Ares to destroy your enemies,",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 199.63,
+      "e": 201.73,
+      "t": "and you swear that your life belongs to him.",
+      "cues": [
+        "VFX: FlashPop",
+        "SFX: fire_burst"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 201.73,
+      "e": 203.16,
+      "t": "The sky ignites.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 203.16,
+      "e": 207.11,
+      "t": "Ares tears the barbarian army apart in a storm of fire and screaming metal,",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 207.11,
+      "e": 209.44,
+      "t": "then drops from the heavens to claim his new hound.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 209.44,
+      "e": 214.99,
+      "t": "Twin curved blades forged in the depths of Hades—the Blades of Chaos—are brought forth on glowing chains.",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 214.99,
+      "e": 219.08,
+      "t": "Those chains whip around your forearms and sear directly through skin, muscle, and bone.",
+      "cues": [
+        "VFX: NegativeImpactFrame",
+        "SFX: metal_sear"
+      ]
+    },
+    {
+      "i": 27,
+      "s": 219.08,
+      "e": 220.89,
+      "t": "You scream until your throat tears,",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 220.89,
+      "e": 224.63,
+      "t": "and when the smoke clears, you swing once and take the Barbarian King's head.",
+      "cues": []
+    },
+    {
+      "i": 29,
+      "s": 224.63,
+      "e": 227.11,
+      "t": "From that day on, you are Ares's butcher.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 227.11,
+      "e": 232.22,
+      "t": "You burn cities, topple temples, and slaughter anyone who stands beneath a banner Ares dislikes.",
+      "cues": []
+    },
+    {
+      "i": 31,
+      "s": 232.22,
+      "e": 234.32,
+      "t": "Bloodlust becomes a fever in your veins,",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 234.32,
+      "e": 236.51,
+      "t": "drowning out the quiet voice of Lysandra begging you to come home.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 236.51,
+      "e": 241.05,
+      "t": "One stormy night, Ares points you toward a village worshipping Athena and orders you",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 241.05,
+      "e": 242.84,
+      "t": "to leave nobody breathing.",
+      "cues": [
+        "CAM: WhipWipe"
+      ]
+    },
+    {
+      "i": 35,
+      "s": 242.84,
+      "e": 246.06,
+      "t": "You kick open the heavy oak doors of the village temple in a blind frenzy.",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 246.06,
+      "e": 247.59,
+      "t": "Shadows dart through the smoke.",
+      "cues": []
+    },
+    {
+      "i": 37,
+      "s": 247.59,
+      "e": 250.48,
+      "t": "You spin the Blades of Chaos in wide,",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 250.48,
+      "e": 253.33,
+      "t": "blistering arcs, cutting down every silhouette before you can see their faces.",
+      "cues": [
+        "VFX: ChromaticSplit",
+        "SFX: blade_whirl"
+      ]
+    },
+    {
+      "i": 39,
+      "s": 253.33,
+      "e": 254.54,
+      "t": "Then the smoke parts.",
+      "cues": []
+    },
+    {
+      "i": 40,
+      "s": 254.54,
+      "e": 257.41,
+      "t": "You look down at the temple floor.",
+      "cues": []
+    },
+    {
+      "i": 41,
+      "s": 257.41,
+      "e": 259.79,
+      "t": "Lysandra lies bleeding beside Calliope's small wooden flute.",
+      "cues": [
+        "VFX: EmotionBadge"
+      ]
+    },
+    {
+      "i": 42,
+      "s": 259.79,
+      "e": 264.09,
+      "t": "Ares placed them there on purpose—to sever the last shred of mortal love inside",
+      "cues": []
+    },
+    {
+      "i": 43,
+      "s": 264.09,
+      "e": 265.92,
+      "t": "you and turn you into the perfect monster.",
+      "cues": []
+    },
+    {
+      "i": 44,
+      "s": 265.92,
+      "e": 267.63,
+      "t": "Before you can even finish screaming,",
+      "cues": []
+    },
+    {
+      "i": 45,
+      "s": 267.63,
+      "e": 271.87,
+      "t": "the village oracle steps through the flames and binds your family's ashes to your skin forever.",
+      "cues": []
+    }
+  ]
+}

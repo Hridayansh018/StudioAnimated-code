@@ -1,0 +1,1262 @@
+[
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon grief",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon happy",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon happy",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "ASIDE",
+    "cue": "torn calendar page stuck on day one",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "ASIDE",
+    "cue": "baby with a tiny curtain fringe",
+    "approx_t": 0.0
+  },
+  {
+    "part": "01",
+    "section": "Prologue: Day Zero",
+    "kind": "ASIDE",
+    "cue": "tiny potted plant on a windowsill",
+    "approx_t": 0.0
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon embarrassed",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon embarrassed",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "CAM",
+    "cue": "PushIn",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "SFX",
+    "cue": "zombie_groan",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Claire determined",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "SFX",
+    "cue": "crash_explosion",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "VFX",
+    "cue": "FlashPop",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Claire shocked!",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon furious talk",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "ASIDE",
+    "cue": "alarm clock lying face-down",
+    "approx_t": 69.263
+  },
+  {
+    "part": "02",
+    "section": "I \u00b7 The Late Shift",
+    "kind": "ASIDE",
+    "cue": "scorecard held up by a zombie",
+    "approx_t": 69.263
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Marvin pain",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Marvin determined talk",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Marvin grief talk",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon grief",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "SFX",
+    "cue": "heavy_steps",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Ada smug",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Ada calm talk",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Ada smug",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Ada shocked!",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "SFX",
+    "cue": "gunshot",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "VFX",
+    "cue": "NegativeImpactFrame",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon pain",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Sherry scared",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon tender",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "ASIDE",
+    "cue": "stone medallion puzzle with a missing piece",
+    "approx_t": 133.055
+  },
+  {
+    "part": "03",
+    "section": "II \u00b7 The Museum Precinct",
+    "kind": "ASIDE",
+    "cue": "badge with the letters drawn on in marker",
+    "approx_t": 133.055
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Ada scared",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon furious",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "SFX",
+    "cue": "wind_fall",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon grief",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "VFX",
+    "cue": "FlashPop",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Benford calm talk",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Benford tender",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Benford determined talk",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "ASIDE",
+    "cue": "Leon's flat, unimpressed stare",
+    "approx_t": 193.416
+  },
+  {
+    "part": "04",
+    "section": "III \u00b7 The Last Train",
+    "kind": "ASIDE",
+    "cue": "magnifying glass over tiny fine print",
+    "approx_t": 193.416
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Krauser smug",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Krauser determined",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Krauser pain",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Krauser grief",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Krauser angry",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "ASIDE",
+    "cue": "Krauser flexing at his own reflection",
+    "approx_t": 247.062
+  },
+  {
+    "part": "05",
+    "section": "IV \u00b7 Operation Javier",
+    "kind": "ASIDE",
+    "cue": "rocket launcher with a gift bow",
+    "approx_t": 247.062
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "SFX",
+    "cue": "chainsaw",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon skeptical talk",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Mendez angry",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon shocked",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Ashley scared",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon tender",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Ashley scared talk",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon pain",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Ashley sad",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "ASIDE",
+    "cue": "bingo card with one stamp",
+    "approx_t": 300.512
+  },
+  {
+    "part": "06",
+    "section": "V \u00b7 Bingo",
+    "kind": "ASIDE",
+    "cue": "inventory screen with a parasite icon",
+    "approx_t": 300.512
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Ashley scared",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Ada smug",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Krauser smug talk",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon angry",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "SFX",
+    "cue": "knife_clash",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "VFX",
+    "cue": "FlashPop",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon furious",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Krauser furious",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Krauser roar",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "SFX",
+    "cue": "laser",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon pain",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Saddler smug",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "SFX",
+    "cue": "explosion",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Ada smug",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon furious",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Ada smug",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon skeptical",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Ashley scared",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "FACE",
+    "cue": "Leon happy",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "ASIDE",
+    "cue": "Leon double take",
+    "approx_t": 371.102
+  },
+  {
+    "part": "07",
+    "section": "VI \u00b7 The Island",
+    "kind": "ASIDE",
+    "cue": "laser beam and a squealing parasite",
+    "approx_t": 371.102
+  },
+  {
+    "part": "08",
+    "section": "VII \u00b7 Overtime",
+    "kind": "ASIDE",
+    "cue": "phone hung up mid-sentence",
+    "approx_t": 436.579
+  },
+  {
+    "part": "08",
+    "section": "VII \u00b7 Overtime",
+    "kind": "ASIDE",
+    "cue": "shrug badge over Leon",
+    "approx_t": 436.579
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Benford determined talk",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon tender",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon scared",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon shocked!",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "SFX",
+    "cue": "single_gunshot",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon grief",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon angry",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "FACE",
+    "cue": "Leon furious",
+    "approx_t": 492.294
+  },
+  {
+    "part": "09",
+    "section": "VIII \u00b7 Tall Oaks",
+    "kind": "ASIDE",
+    "cue": "agent in sunglasses, not blinking",
+    "approx_t": 492.294
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon pain",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon sad",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Grace determined",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon tender",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Grace scared",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon determined",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Grace tender",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon tired",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon happy",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon smug",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Leon calm",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "FACE",
+    "cue": "Grace calm",
+    "approx_t": 557.741
+  },
+  {
+    "part": "10",
+    "section": "IX \u00b7 Requiem",
+    "kind": "ASIDE",
+    "cue": "grey-streaked curtain fringe",
+    "approx_t": 557.741
+  }
+]

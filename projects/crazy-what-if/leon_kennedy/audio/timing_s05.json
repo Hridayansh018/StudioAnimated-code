@@ -1,0 +1,223 @@
+{
+  "section": 5,
+  "title": "IV · Operation Javier",
+  "start": 247.06,
+  "end": 299.01,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 247.26,
+      "e": 252.3,
+      "t": "Normally, a new agent gets a desk, a lanyard and a slow first year.",
+      "cues": [
+        "TR: whip",
+        "AGE: 25",
+        "YEAR: 2002",
+        "SOURCE: The Darkside Chronicles · 2009",
+        "KEY: DESK. LANYARD. SLOW YEAR.",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 252.3,
+      "e": 254.29,
+      "t": "You get special forces training.",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 254.29,
+      "e": 256.14,
+      "t": "Then a flight to South America.",
+      "cues": [
+        "MAP-TRAVEL: Washington → South America / plane",
+        "KEY: SPECIAL FORCES",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 256.14,
+      "e": 258.09,
+      "t": "Your partner is Jack Krauser.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 258.09,
+      "e": 259.02,
+      "t": "Big guy.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 259.02,
+      "e": 260.08,
+      "t": "Bigger ego.",
+      "cues": [
+        "LABEL: Jack Krauser / partner, ego included",
+        "FACE: Krauser smug",
+        "FACE: Leon skeptical",
+        "ASIDE: Krauser flexing at his own reflection"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 260.08,
+      "e": 264.68,
+      "t": "The target is Javier Hidalgo, a drug lord who does business with Umbrella.",
+      "cues": [
+        "KEY: TARGET: JAVIER HIDALGO",
+        "FACE: Krauser determined"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 264.68,
+      "e": 266.04,
+      "t": "You take him down.",
+      "cues": [
+        "STAMP: MISSION COMPLETE",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 266.04,
+      "e": 268.6,
+      "t": "But Krauser's arm gets wrecked on the mission.",
+      "cues": [
+        "FACE: Krauser pain"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 268.6,
+      "e": 270.91,
+      "t": "His career is basically over.",
+      "cues": [
+        "PAUSE 0.6",
+        "FACE: Krauser grief"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 270.91,
+      "e": 272.23,
+      "t": "Remember that arm.",
+      "cues": [
+        "KEY: REMEMBER THAT ARM",
+        "FACE: Leon sad"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 272.23,
+      "e": 274.41,
+      "t": "Krauser watches you climb the ladder.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 274.41,
+      "e": 275.72,
+      "t": "He does not clap.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 275.72,
+      "e": 277.1,
+      "t": "He does not forget.",
+      "cues": [
+        "KEY: HE DOES NOT FORGET",
+        "FACE: Krauser angry"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 277.1,
+      "e": 279.12,
+      "t": "Then, in two thousand four, the phone rings.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 279.12,
+      "e": 282.44,
+      "t": "Ashley Graham has been kidnapped.",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 282.44,
+      "e": 284.25,
+      "t": "She's the President's daughter.",
+      "cues": [
+        "NEWS: Capitol Ledger / PRESIDENT'S DAUGHTER MISSING",
+        "FACE: Leon shocked!",
+        "SOURCE: Resident Evil 4 · 2023"
+      ]
+    },
+    {
+      "i": 17,
+      "s": 284.25,
+      "e": 286.53,
+      "t": "Normally, that's a job for an army.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 286.53,
+      "e": 289.26,
+      "t": "You get a plane ticket and two local cops.",
+      "cues": [
+        "KEY: ONE TICKET. TWO COPS.",
+        "FACE: Leon skeptical",
+        "PAUSE 0.5"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 289.26,
+      "e": 291.5,
+      "t": "Spoiler for the next two chapters.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 291.5,
+      "e": 293.53,
+      "t": "A parasite moves into your body.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 293.53,
+      "e": 295.75,
+      "t": "A colleague throws you a rocket launcher.",
+      "cues": [
+        "KEY: SPOILER (you'll love it)",
+        "ASIDE: rocket launcher with a gift bow"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 295.75,
+      "e": 296.86,
+      "t": "Pack a jacket.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 296.86,
+      "e": 298.76,
+      "t": "Rural Spain gets cold at night.",
+      "cues": [
+        "KEY: PACK A JACKET",
+        "FACE: Leon smug"
+      ]
+    }
+  ]
+}

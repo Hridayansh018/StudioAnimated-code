@@ -1,0 +1,40 @@
+.env
+.secrets.env
+*.secrets.env
+node_modules/
+__pycache__/
+*.pyc
+.remotion/
+template/out/*.mp4
+projects/*/audio/parts/
+projects/*/final/*.mp4
+
+# ── build outputs (regenerable from code) ──
+build/
+layers/
+template/out/
+projects/*/final/qc/
+**/v1/*.mp4
+stills_qa/
+*.log
+
+# ── large media: renders, voice-over, music beds (back these up separately) ──
+*.mp4
+*.mov
+*.wav
+template/public/voice.mp3
+projects/*/audio/parts_post/
+projects/*/**/audio/vo.mp3
+projects/leon-borninlore-ref/source/
+
+# ── tool state ──
+.gravitas/
+.venv/
+**/blender/out/
+*.blend1
+projects/*/**/audio/parts/
+projects/*/**/final/*.mp3
+**/final/qc/
+**/audio/parts/
+**/audio/parts_post/
+**/audio/sample/

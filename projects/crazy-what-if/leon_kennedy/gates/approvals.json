@@ -1,0 +1,30 @@
+{
+  "title": {
+    "note": "Owner picked Leon S. Kennedy (24/25, 'my pick') with working title 'What If You Woke Up as Leon Kennedy? | Resident Evil' and said: create this video inside crazy-what-if project. 2026-11-26",
+    "at": "2026-11-26 23:51:35"
+  },
+  "script": {
+    "note": "Owner: 'Approve script' (script_v1.md, 1,688 words), 2026-11-27",
+    "at": "2026-11-27 00:08:48"
+  },
+  "vo_credits": {
+    "note": "Owner: 'approve vo credits' (~10,466 credits for voice elevenlabs_CEk19gZzrvj6r9iRHIaG speed 1.1), 2026-11-28",
+    "at": "2026-11-28 10:27:03"
+  },
+  "sheets": {
+    "note": "Owner: 'Approve cast' (cast_bible.md + CANON_LOOK.md verified against official renders), 2026-11-27",
+    "at": "2026-11-27 00:29:03"
+  },
+  "still_qa": {
+    "note": "Owner: 'sheets ok' (Ada V3, Leon V1+V2 lean jawline, lighter vignette, clean face lighting, grounded acting), 2026-11-28",
+    "at": "2026-11-28 04:49:11"
+  },
+  "section01": {
+    "note": "Owner: 'preview ok', 2026-11-27",
+    "at": "2026-11-27 02:12:40"
+  },
+  "final": {
+    "note": "Owner: 'i approve stage 12 too', 2026-11-27",
+    "at": "2026-11-27 03:50:09"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "still_qa",
+  "status": "PASS",
+  "timestamp": "2026-11-27 01:38:53",
+  "details": {
+    "character_sheet": true,
+    "contact_sheet": true,
+    "stills": 9
+  },
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Leon Day Zero",
+  "duration": 60.0,
+  "fps": 30,
+  "fadeIn": 0.5,
+  "fadeOut": 0.4,
+  "cues": {
+    "s1": 0.0, "stamp_date": 1.6,
+    "s2": 5.5, "wiper": 7.2,
+    "s3": 11.0, "stamp_rookie": 13.4,
+    "s4": 16.0, "tag_city": 17.0,
+    "s5": 22.0, "strike": 25.2,
+    "s6": 28.0, "door": 28.6, "static": 30.0,
+    "s7": 35.0, "bubble": 36.4,
+    "s8": 40.0, "reveal": 41.0, "stamp_not": 41.8,
+    "s9": 44.0, "shot1": 46.2, "shot2": 47.5, "shot3": 48.6,
+    "s10": 50.5, "tag_rpd": 51.4,
+    "s11": 56.5
+  }
+}

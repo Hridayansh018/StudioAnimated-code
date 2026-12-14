@@ -1,0 +1,12 @@
+{
+  "name": "loreline-25d-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "python -I tools/make.py check",
+    "cast": "python -I tools/make.py cast",
+    "stills": "python -I tools/make.py stills",
+    "all": "python -I tools/make.py all"
+  },
+  "dependencies": {}
+}

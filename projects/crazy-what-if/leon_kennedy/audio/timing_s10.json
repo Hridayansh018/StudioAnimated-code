@@ -1,0 +1,346 @@
+{
+  "section": 10,
+  "title": "IX · Requiem",
+  "start": 557.74,
+  "end": 633.24,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 557.95,
+      "e": 559.96,
+      "t": "October, two thousand twenty-six.",
+      "cues": [
+        "TR: shatter",
+        "AGE: 49",
+        "YEAR: 2026",
+        "SOURCE: Resident Evil Requiem · 2026"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 559.96,
+      "e": 561.33,
+      "t": "You're nearly fifty.",
+      "cues": [
+        "FACE: Leon tired"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 561.33,
+      "e": 562.71,
+      "t": "Grey at the temples.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 562.71,
+      "e": 563.41,
+      "t": "The hair, somehow, survives.",
+      "cues": [
+        "KEY: THE HAIR SURVIVES (somehow)",
+        "FACE: Leon smug",
+        "ASIDE: grey-streaked curtain fringe",
+        "LABEL: Leon S. Kennedy / veteran agent, nearly fifty"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 563.41,
+      "e": 566.72,
+      "t": "Normally, veterans retire, buy a boat and stop answering the phone.",
+      "cues": [
+        "KEY: RETIRE. BOAT. NO PHONE.",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 566.72,
+      "e": 568.88,
+      "t": "Instead, you're sick.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 568.88,
+      "e": 570.73,
+      "t": "They call it Raccoon City Syndrome.",
+      "cues": [
+        "HUD: Health 35",
+        "FACE: Leon pain"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 570.73,
+      "e": 574.97,
+      "t": "Leftover T-virus damage, killing the survivors of nineteen ninety-eight.",
+      "cues": [
+        "KEY: RACCOON CITY SYNDROME",
+        "FACE: Leon tired",
+        "PAUSE 0.8"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 574.97,
+      "e": 575.66,
+      "t": "Remember day one?",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 575.66,
+      "e": 577.76,
+      "t": "It finally showed up.",
+      "cues": [
+        "KEY: DAY ONE CAME BACK",
+        "FACE: Leon sad"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 577.76,
+      "e": 580.56,
+      "t": "A former Umbrella scientist, Victor Gideon, is spreading a new strain.",
+      "cues": [
+        "KEY: VICTOR GIDEON (ex-Umbrella)",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 580.56,
+      "e": 582.92,
+      "t": "You hunt him with an F.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 582.92,
+      "e": 583.21,
+      "t": "B.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 583.21,
+      "e": 584.52,
+      "t": "I.",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 584.52,
+      "e": 584.87,
+      "t": "analyst named Grace Ashcroft.",
+      "cues": [
+        "LABEL: Grace Ashcroft / F.B.I. analyst",
+        "FACE: Grace determined"
+      ]
+    },
+    {
+      "i": 15,
+      "s": 584.87,
+      "e": 585.44,
+      "t": "Remember Sherry?",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 585.44,
+      "e": 586.59,
+      "t": "She's an agent now.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 586.59,
+      "e": 588.29,
+      "t": "She tracks Gideon for you.",
+      "cues": [
+        "STAMP: TARGET LOCATED",
+        "KEY: SHERRY'S AN AGENT NOW",
+        "FACE: Leon tender"
+      ]
+    },
+    {
+      "i": 18,
+      "s": 588.29,
+      "e": 589.49,
+      "t": "And remember that cloud?",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 589.49,
+      "e": 593.93,
+      "t": "Gideon runs straight back to the ruins of Raccoon City.",
+      "cues": [
+        "MAP-PIN: Raccoon City ruins / where it started",
+        "KEY: BACK WHERE IT STARTED",
+        "FACE: Grace scared",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 593.93,
+      "e": 597.05,
+      "t": "Grace cures you with something called Elpis.",
+      "cues": [
+        "HUD: Health 100",
+        "FACE: Grace tender",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 597.05,
+      "e": 598.45,
+      "t": "And Gideon never leaves that city.",
+      "cues": [
+        "KEY: GIDEON NEVER LEAVES",
+        "PAUSE 0.8"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 598.45,
+      "e": 599.91,
+      "t": "So that's your life.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 599.91,
+      "e": 601.85,
+      "t": "A burning city.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 601.85,
+      "e": 603.1,
+      "t": "A village with a bell.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 603.1,
+      "e": 605.6,
+      "t": "An island, a rocket, a President, a cure.",
+      "cues": [
+        "KEY: CITY. BELL. ISLAND. CURE.",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 605.6,
+      "e": 606.52,
+      "t": "Twenty-eight years.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 606.52,
+      "e": 607.38,
+      "t": "One city.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 607.38,
+      "e": 608.33,
+      "t": "Still on day one.",
+      "cues": [
+        "KEY: STILL ON DAY ONE",
+        "FACE: Leon tired"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 608.33,
+      "e": 611.31,
+      "t": "You were late for your first shift.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 611.31,
+      "e": 614.61,
+      "t": "You've been on time for every disaster since.",
+      "cues": [
+        "KEY: ON TIME FOR EVERY DISASTER",
+        "FACE: Leon happy"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 614.61,
+      "e": 615.26,
+      "t": "And Ada Wong?",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 615.26,
+      "e": 619.94,
+      "t": "After all these years, canon still refuses to say what you two are.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 619.94,
+      "e": 620.84,
+      "t": "What do you think?",
+      "cues": [
+        "KEY: YOU AND ADA?",
+        "FACE: Leon smug"
+      ]
+    },
+    {
+      "i": 34,
+      "s": 620.84,
+      "e": 625.15,
+      "t": "The day your city disappeared, a stranger offered you a job,",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 625.15,
+      "e": 626.96,
+      "t": "and a kid's safety.",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 626.96,
+      "e": 628.33,
+      "t": "Would you have signed?",
+      "cues": [
+        "KEY: WOULD YOU HAVE SIGNED?",
+        "FACE: Leon calm",
+        "FACE: Grace calm"
+      ]
+    },
+    {
+      "i": 37,
+      "s": 628.33,
+      "e": 629.55,
+      "t": "Tell us below.",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 629.55,
+      "e": 632.69,
+      "t": "And tell us who we should be born as next.",
+      "cues": [
+        "KEY: WHO'S NEXT?"
+      ]
+    }
+  ]
+}

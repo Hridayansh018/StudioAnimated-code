@@ -1,0 +1,300 @@
+{
+  "section": 6,
+  "title": "Ghosts in the Snow",
+  "start": 666.06,
+  "end": 785.76,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 666.06,
+      "e": 668.18,
+      "t": "Somehow, you do not stay dead.",
+      "cues": [
+        "CAM: SlowZoomOut"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 668.18,
+      "e": 670.71,
+      "t": "You drag yourself far away from the ruins of Greece,",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 670.71,
+      "e": 675.62,
+      "t": "across seas and centuries, until the Mediterranean sun is replaced by freezing Midgard snow.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 675.62,
+      "e": 677.72,
+      "t": "You grow a thick, iron-flecked beard.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 677.72,
+      "e": 679.16,
+      "t": "You wrap your burned forearms in coarse linen bandages.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 679.16,
+      "e": 683.48,
+      "t": "Beneath the floorboards of a quiet timber cabin in the woods,",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 683.48,
+      "e": 685.13,
+      "t": "you bury the Blades of Chaos,",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 685.13,
+      "e": 686.9,
+      "t": "swearing never to touch them again.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 686.9,
+      "e": 690.25,
+      "t": "Here, in the Norse wilds, you meet Laufey—Faye—a warrior whose strength matches your own,",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 690.25,
+      "e": 692.27,
+      "t": "yet whose heart knows restraint.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 692.27,
+      "e": 693.86,
+      "t": "She teaches you to breathe before striking.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 693.86,
+      "e": 697.72,
+      "t": "She gifts you a frost-forged weapon made to counter Mjölnir: the **Leviathan Axe**.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 697.72,
+      "e": 701.68,
+      "t": "Together, you build a home and raise a quiet, observant boy named Atreus.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 701.68,
+      "e": 704.55,
+      "t": "You keep your past locked in a vault.",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 704.55,
+      "e": 706.43,
+      "t": "Atreus does not know you are a god.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 706.43,
+      "e": 710.32,
+      "t": "He does not know why your skin is ash-white,",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 710.32,
+      "e": 713.8,
+      "t": "why you flinch at fire, or why you speak to him in clipped, stony commands.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 713.8,
+      "e": 716.4,
+      "t": "You tell yourself that distance will keep him safe from what you are.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 716.4,
+      "e": 718.25,
+      "t": "Then Faye dies.",
+      "cues": [
+        "VFX: EmotionBadge"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 718.25,
+      "e": 722.03,
+      "t": "With your bare hands, you chop down the marked trees around your cabin to",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 722.03,
+      "e": 727.3,
+      "t": "build her funeral pyre, every swing of the Leviathan Axe heavy with grief you cannot speak aloud.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 727.3,
+      "e": 729.47,
+      "t": "The yellow handprints Faye painted on those trunks were not random;",
+      "cues": []
+    },
+    {
+      "i": 22,
+      "s": 729.47,
+      "e": 732.5,
+      "t": "they were her final protection spell,",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 732.5,
+      "e": 736.3,
+      "t": "keeping Odin's eyes blind to your home until the moment you chose to step outside.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 736.3,
+      "e": 739.66,
+      "t": "Her final wish is simple: you and Atreus must carry her ashes to the",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 739.66,
+      "e": 741.83,
+      "t": "highest peak in all the realms.",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 741.83,
+      "e": 745.39,
+      "t": "Before you can even pack your supplies, someone knocks on your wooden door.",
+      "cues": [
+        "VFX: FlashPop",
+        "SFX: wood_knock"
+      ]
+    },
+    {
+      "i": 27,
+      "s": 745.39,
+      "e": 748.48,
+      "t": "A wiry, tattooed stranger named Baldur stands in the snow,",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 748.48,
+      "e": 751.41,
+      "t": "mocking your size and demanding answers from a \"giant.\"",
+      "cues": []
+    },
+    {
+      "i": 29,
+      "s": 751.41,
+      "e": 753.12,
+      "t": "You tell him to leave.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 753.12,
+      "e": 756.53,
+      "t": "He punches you straight over the roof of your own house.",
+      "cues": [
+        "VFX: ScreenCrack",
+        "SFX: heavy_impact"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 756.53,
+      "e": 759.73,
+      "t": "For the first time in decades, you unleash your Spartan rage.",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 759.73,
+      "e": 764.4,
+      "t": "The ground splits beneath your boots as you trade blows that shatter trees and crack the earth.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 764.4,
+      "e": 766.09,
+      "t": "You smash Baldur through boulders, snap his neck,",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 766.09,
+      "e": 771.18,
+      "t": "and hurl him into a chasm—only to watch him climb back out without a",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 771.18,
+      "e": 773.09,
+      "t": "single scratch, laughing because he cannot feel pain, cold, or death.",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 773.09,
+      "e": 778.31,
+      "t": "You barely survive the fight, crawling back to your cabin bleeding and exhausted,",
+      "cues": []
+    },
+    {
+      "i": 37,
+      "s": 778.31,
+      "e": 780.45,
+      "t": "realizing your quiet exile is over.",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 780.45,
+      "e": 781.97,
+      "t": "If you want to protect your son,",
+      "cues": []
+    },
+    {
+      "i": 39,
+      "s": 781.97,
+      "e": 785.49,
+      "t": "you have no choice except to walk out into a hostile world of Norse gods.",
+      "cues": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_doc": "Read by tools/render_sections.py (default) and tools/mix_audio.py. Paths resolve from this episode, then series/<series>/, then repo root. Every sfx key used in template/src/episodes/<episode>/cues.json needs an sfx_map entry with a REAL recording (pre_s = seconds of lead-in before transient; skip:true to mute).",
+  "vo_file": "audio/vo.mp3",
+  "vo_offset_s": 0.0,
+  "vo_trim_db": 0.0,
+  "sfx_trim_db": -5.5,
+  "sfx_map": {
+    "whoosh_short": {
+      "file": "series/born_in_lore/sfx/whoosh_short.mp3",
+      "pre_s": 0.15
+    },
+    "fire_burst": {
+      "file": "series/born_in_lore/sfx/fire_burst.mp3",
+      "pre_s": 0.08
+    },
+    "heavy_impact": {
+      "file": "series/born_in_lore/sfx/heavy_impact.mp3",
+      "pre_s": 0.06
+    },
+    "wind_howl": {
+      "file": "series/born_in_lore/sfx/wind_howl.mp3",
+      "pre_s": 0.2
+    },
+    "sword_clash": {
+      "file": "series/born_in_lore/sfx/sword_clash.mp3",
+      "pre_s": 0.04
+    },
+    "metal_sear": {
+      "file": "series/born_in_lore/sfx/metal_sear.mp3",
+      "pre_s": 0.05
+    },
+    "glass_shatter": {
+      "file": "series/born_in_lore/sfx/glass_shatter.mp3",
+      "pre_s": 0.05
+    },
+    "stone_smash": {
+      "file": "series/born_in_lore/sfx/stone_smash.mp3",
+      "pre_s": 0.08
+    }
+  },
+  "extra_sfx": [],
+  "music": {
+    "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav",
+    "fade_in_s": 1.2,
+    "fade_out_s": 2.4
+  },
+  "section_music": {
+    "s01": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 1.0, "fade_out_s": 1.2 },
+    "s02": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s03": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s04": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 1.0, "fade_out_s": 1.4 },
+    "s05": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s06": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s07": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s08": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 0.8, "fade_out_s": 1.2 },
+    "s09": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 1.0, "fade_out_s": 1.4 },
+    "s10": { "file": "series/crazy-what-if/music/cwi_sample18_brass_war_requiem.wav", "fade_in_s": 1.0, "fade_out_s": 2.4 }
+  },
+  "music_trim_db": -6.5,
+  "duck_db": -8.5,
+  "min_gap_s": 1.0,
+  "duck_ramp_s": 0.35,
+  "target_lufs": -14.0,
+  "true_peak_db": -1.0
+}

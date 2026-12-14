@@ -1,0 +1,72 @@
+{
+  "stage": "script",
+  "status": "PASS",
+  "timestamp": "2026-11-27 00:08:48",
+  "details": {
+    "words": 1759,
+    "target_words": 1650,
+    "voice_style": {
+      "1": {
+        "words": 189,
+        "pauses": 5,
+        "asides": 3,
+        "humor": "light"
+      },
+      "2": {
+        "words": 177,
+        "pauses": 3,
+        "asides": 2,
+        "humor": "light"
+      },
+      "3": {
+        "words": 167,
+        "pauses": 2,
+        "asides": 2,
+        "humor": "light"
+      },
+      "4": {
+        "words": 146,
+        "pauses": 4,
+        "asides": 2,
+        "humor": "light"
+      },
+      "5": {
+        "words": 147,
+        "pauses": 2,
+        "asides": 2,
+        "humor": "light"
+      },
+      "6": {
+        "words": 192,
+        "pauses": 3,
+        "asides": 2,
+        "humor": "light"
+      },
+      "7": {
+        "words": 180,
+        "pauses": 3,
+        "asides": 2,
+        "humor": "light"
+      },
+      "8": {
+        "words": 153,
+        "pauses": 2,
+        "asides": 2,
+        "humor": "light"
+      },
+      "9": {
+        "words": 177,
+        "pauses": 3,
+        "asides": 1,
+        "humor": "light"
+      },
+      "10": {
+        "words": 209,
+        "pauses": 2,
+        "asides": 1,
+        "humor": "light"
+      }
+    }
+  },
+  "errors": []
+}

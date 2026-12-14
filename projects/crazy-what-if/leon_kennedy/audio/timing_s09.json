@@ -1,0 +1,219 @@
+{
+  "section": 9,
+  "title": "VIII · Tall Oaks",
+  "start": 492.29,
+  "end": 556.24,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 492.5,
+      "e": 495.46,
+      "t": "Tall Oaks, June, two thousand thirteen.",
+      "cues": [
+        "TR: dip",
+        "AGE: 36",
+        "YEAR: 2013",
+        "AMBIENT: rain / night",
+        "SOURCE: Resident Evil 6 · 2012",
+        "MAP-PIN: Tall Oaks / June 2013",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 495.46,
+      "e": 500.17,
+      "t": "Normally, a President gives a speech and his agents stand very still.",
+      "cues": [
+        "KEY: STAND VERY STILL",
+        "FACE: Leon smug",
+        "ASIDE: agent in sunglasses, not blinking"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 500.17,
+      "e": 504.47,
+      "t": "President Benford is ready to tell the world the truth about Raccoon City.",
+      "cues": [
+        "LABEL: President Adam Benford / your oldest friend",
+        "FACE: Benford determined talk",
+        "FACE: Leon tender"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 504.47,
+      "e": 506.08,
+      "t": "Then the attack hits.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 506.08,
+      "e": 508.51,
+      "t": "A new virus tears through the city.",
+      "cues": [
+        "KEY: THE ATTACK HITS",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 508.51,
+      "e": 509.17,
+      "t": "Remember Benford's face?",
+      "cues": [
+        "FACE: Leon sad",
+        "PAUSE 0.8"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 509.17,
+      "e": 513.39,
+      "t": "When you find him, it isn't his face anymore.",
+      "cues": [
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 513.39,
+      "e": 516.75,
+      "t": "You do the thing no friend should ever have to do.",
+      "cues": [
+        "SFX: single_gunshot",
+        "FACE: Leon grief",
+        "PAUSE 1.2"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 516.75,
+      "e": 519.79,
+      "t": "His speech pages lie scattered on the floor.",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 519.79,
+      "e": 521.14,
+      "t": "Nobody reads them.",
+      "cues": [
+        "PHOTO-SEPIA: Adam Benford / before"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 521.14,
+      "e": 524.31,
+      "t": "The country thinks you did it on purpose.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 524.31,
+      "e": 524.82,
+      "t": "You're framed.",
+      "cues": [
+        "POSTER: WANTED / LEON S. KENNEDY",
+        "HUD: Wanted 100",
+        "FACE: Leon angry"
+      ]
+    },
+    {
+      "i": 12,
+      "s": 524.82,
+      "e": 526.58,
+      "t": "Agent Helena Harper knows the truth.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 526.58,
+      "e": 531.09,
+      "t": "The man behind the attack is the National Security Advisor, Derek Simmons.",
+      "cues": [
+        "PORTRAITS: Helena Harper; Derek Simmons",
+        "KEY: DEREK SIMMONS (behind it all)",
+        "FACE: Leon furious"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 531.09,
+      "e": 535.49,
+      "t": "You chase him across the world, all the way to China.",
+      "cues": [
+        "MAP-TRAVEL: Tall Oaks → China / plane",
+        "KEY: ALL THE WAY TO CHINA"
+      ]
+    },
+    {
+      "i": 15,
+      "s": 535.49,
+      "e": 537.81,
+      "t": "A year later, you're in a bar, drinking alone.",
+      "cues": [
+        "AGE: 37",
+        "SOURCE: Vendetta · 2017"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 537.81,
+      "e": 543.04,
+      "t": "The man who always gets back up has stopped.",
+      "cues": [
+        "PAUSE 0.6"
+      ]
+    },
+    {
+      "i": 17,
+      "s": 543.04,
+      "e": 544.47,
+      "t": "Chris Redfield finds you anyway.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 544.47,
+      "e": 545.41,
+      "t": "One more mission.",
+      "cues": [
+        "KEY: ONE MORE MISSION"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 545.41,
+      "e": 549.48,
+      "t": "You end up chasing a terrorist through the streets on a motorcycle.",
+      "cues": [
+        "INV+: motorcycle",
+        "KEY: MOTORCYCLE CHASE"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 549.48,
+      "e": 553.67,
+      "t": "In two thousand fifteen, the whole crew finally fights side by side on Alcatraz.",
+      "cues": [
+        "LIST: Alcatraz, 2015 / Leon; Chris; Jill; Claire; Rebecca",
+        "SOURCE: Death Island · 2023",
+        "COUNT: Outbreaks survived 8"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 553.67,
+      "e": 555.73,
+      "t": "Then come eleven quiet years.",
+      "cues": [
+        "KEY: ELEVEN QUIET YEARS"
+      ]
+    }
+  ]
+}

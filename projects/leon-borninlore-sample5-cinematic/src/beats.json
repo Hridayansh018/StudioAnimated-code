@@ -1,0 +1,29 @@
+{
+  "title": "Leon Borninlore Sample5 30s",
+  "duration": 30.0,
+  "fps": 24,
+  "fadeIn": 0.45,
+  "fadeOut": 1.0,
+  "cues": {
+    "range_shot1": 1.4,
+    "range_shot2": 2.8,
+    "range_bubble": 3.1,
+    "rain_cut": 5.0,
+    "thunder1": 5.5,
+    "lightning1": 6.4,
+    "city_bubble": 6.8,
+    "hall_enter": 10.0,
+    "hall_door": 10.2,
+    "hall_bubble": 12.2,
+    "corridor_cut": 15.0,
+    "licker_screech": 16.5,
+    "corridor_bubble": 17.2,
+    "climax_cut": 20.0,
+    "climax_shot1": 21.0,
+    "climax_shot2": 22.3,
+    "climax_shot3": 23.6,
+    "climax_bubble": 23.8,
+    "dawn_cut": 25.5,
+    "title_card": 27.0
+  }
+}

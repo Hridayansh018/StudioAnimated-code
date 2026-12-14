@@ -1,0 +1,22 @@
+{
+  "title": "Night Watch",
+  "note": "Example episode. Characters are original Loreline designs (cast/CAST_BIBLE.md).",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+    {
+      "id": "s01_street",
+      "dur": 7.0,
+      "in": "fade"
+    },
+    {
+      "id": "s02_close",
+      "dur": 6.0,
+      "in": "cut"
+    }
+  ],
+  "audio": {
+    "mix": null
+  }
+}

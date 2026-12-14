@@ -1,0 +1,330 @@
+{
+  "section": 9,
+  "title": "Valhalla and the God of Hope",
+  "start": 1052.56,
+  "end": 1174.93,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 1052.56,
+      "e": 1056.89,
+      "t": "Peace feels strangely quiet when your son is gone and the snow finally begins to melt.",
+      "cues": [
+        "CAM: SlowZoomOut"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 1056.89,
+      "e": 1059.79,
+      "t": "One morning, an unsigned invitation arrives at your door,",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 1059.79,
+      "e": 1064.24,
+      "t": "calling you to the shores of **Valhalla**—the ancient Asgardian realm where warriors face their",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 1064.24,
+      "e": 1065.86,
+      "t": "own memories until they break or ascend.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 1065.86,
+      "e": 1070.01,
+      "t": "Freya wants you to take the vacant throne of the Norse God of War,",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 1070.01,
+      "e": 1072.81,
+      "t": "yet you still distrust the monster sleeping behind your ribs.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 1072.81,
+      "e": 1076.48,
+      "t": "So you walk through Valhalla's gates alone, with only Mimir at your side.",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 1076.48,
+      "e": 1081.57,
+      "t": "Inside, Valhalla strips away your armor and forces you to walk through every ghost you ever buried.",
+      "cues": [
+        "VFX: GlitchRewind",
+        "SFX: rewind_whoosh"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 1081.57,
+      "e": 1083.85,
+      "t": "You fight past echoes of Spartan phalanxes,",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 1083.85,
+      "e": 1085.15,
+      "t": "Helios's severed head, and the fiery ruins of Athens.",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 1085.15,
+      "e": 1086.76,
+      "t": "Every chamber asks the same unspoken question:",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 1086.76,
+      "e": 1090.89,
+      "t": "*Did you truly change, or are you still the butcher who drowned Greece for spite?",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 1090.89,
+      "e": 1095.7,
+      "t": "* Then you reach the final doors and step into the throne room of Olympus.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 13,
+      "s": 1095.7,
+      "e": 1100.63,
+      "t": "Sitting on the high seat of Ares is your younger self—the Ghost of Sparta,",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 1100.63,
+      "e": 1103.71,
+      "t": "ash-white, goatee sharp, chains smoking, eyes burning with bottomless hatred.",
+      "cues": [
+        "VFX: SplitPanelDivider"
+      ]
+    },
+    {
+      "i": 15,
+      "s": 1103.71,
+      "e": 1104.78,
+      "t": "He does not speak.",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 1104.78,
+      "e": 1106.74,
+      "t": "He does not need to.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 1106.74,
+      "e": 1111.02,
+      "t": "You know every thought inside his skull because you lived every second of his pain.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 1111.02,
+      "e": 1114.53,
+      "t": "You look at that younger Kratos—at the boy who charged Ares for Deimos,",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 1114.53,
+      "e": 1118.27,
+      "t": "the father who lost Calliope, the god who tore down the sky—and for the",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 1118.27,
+      "e": 1119.88,
+      "t": "first time, you do not hate him.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 1119.88,
+      "e": 1122.05,
+      "t": "You sit beside the throne and speak to yourself.",
+      "cues": []
+    },
+    {
+      "i": 22,
+      "s": 1122.05,
+      "e": 1124.25,
+      "t": "You admit the cruelty.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 1124.25,
+      "e": 1125.45,
+      "t": "You own the blood on your hands.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 1125.45,
+      "e": 1130.59,
+      "t": "And you remind yourself of the truth you forgot on that ruined Olympian cliff:",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 1130.59,
+      "e": 1132.36,
+      "t": "even when you were drowning in vengeance,",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 1132.36,
+      "e": 1134.64,
+      "t": "you chose to give **Hope** back to the world.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 1134.64,
+      "e": 1138.46,
+      "t": "Even when fate promised you would die in Midgard,",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 1138.46,
+      "e": 1139.67,
+      "t": "you chose restraint, spared your enemy,",
+      "cues": []
+    },
+    {
+      "i": 29,
+      "s": 1139.67,
+      "e": 1142.8,
+      "t": "and became a father worthy of his son.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 1142.8,
+      "e": 1145.1,
+      "t": "The younger shadow fades into golden dust.",
+      "cues": [
+        "VFX: DivineBloom",
+        "SFX: magic_swell"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 1145.1,
+      "e": 1146.6,
+      "t": "You walk back out of Valhalla into the crisp Norse sunlight,",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 1146.6,
+      "e": 1149.5,
+      "t": "where Freya, Mimir, and your allies wait.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 1149.5,
+      "e": 1150.64,
+      "t": "You are no longer running from Sparta.",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 1150.64,
+      "e": 1154.08,
+      "t": "You are no longer hiding from Greece.",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 1154.08,
+      "e": 1158.09,
+      "t": "You carry the scars over your right eye and the crimson tattoo over your",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 1158.09,
+      "e": 1161.01,
+      "t": "left eye—not as chains, but as proof of everything you survived.",
+      "cues": []
+    },
+    {
+      "i": 37,
+      "s": 1161.01,
+      "e": 1162.81,
+      "t": "Every step across the frozen lakes,",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 1162.81,
+      "e": 1163.52,
+      "t": "every quiet lesson taught to Atreus,",
+      "cues": []
+    },
+    {
+      "i": 39,
+      "s": 1163.52,
+      "e": 1166.55,
+      "t": "and every enemy you chose to spare led you here.",
+      "cues": []
+    },
+    {
+      "i": 40,
+      "s": 1166.55,
+      "e": 1168.98,
+      "t": "You step forward to take your seat,",
+      "cues": []
+    },
+    {
+      "i": 41,
+      "s": 1168.98,
+      "e": 1170.24,
+      "t": "not as a god of slaughter,",
+      "cues": []
+    },
+    {
+      "i": 42,
+      "s": 1170.24,
+      "e": 1171.53,
+      "t": "not as a weapon of rage,",
+      "cues": []
+    },
+    {
+      "i": 43,
+      "s": 1171.53,
+      "e": 1174.74,
+      "t": "but as the **God of Hope**.",
+      "cues": [
+        "CAM: SlowZoomOut"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Loreline Face Kit Test",
+  "duration": 10,
+  "fps": 30,
+  "fadeIn": 0.4,
+  "fadeOut": 0.6,
+  "shots": [
+    { "name": "eli-closeup", "at": 0 }
+  ],
+  "cues": {
+    "noise": 1.45,
+    "sees": 2.6,
+    "speak1": 5.0,
+    "speak2": 7.7
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "section": 4,
+  "title": "Betrayal on Olympus",
+  "start": 407.51,
+  "end": 535.1,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 407.51,
+      "e": 410.6,
+      "t": "Sitting on a golden throne does not quiet your rage.",
+      "cues": []
+    },
+    {
+      "i": 1,
+      "s": 410.6,
+      "e": 413.92,
+      "t": "It only gives you an entire nation of Spartan soldiers to weaponize.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 413.92,
+      "e": 416.04,
+      "t": "You lead Spartan legions across Greece,",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 416.04,
+      "e": 418.01,
+      "t": "tearing down temples and crushing rival cities in Sparta's name.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 418.01,
+      "e": 421.58,
+      "t": "The other Olympians watch you with growing dread.",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 421.58,
+      "e": 424.89,
+      "t": "When you drop to Rhodes in giant form to crush a city yourself,",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 424.89,
+      "e": 427.51,
+      "t": "Zeus sends an eagle to drain your divine size—or so you think,",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 427.51,
+      "e": 428.56,
+      "t": "blaming Athena for the betrayal.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 428.56,
+      "e": 434.37,
+      "t": "Then Zeus himself descends from the storm clouds with the Blade of Olympus in his hand.",
+      "cues": [
+        "VFX: FlashPop",
+        "SFX: thunder_crack"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 434.37,
+      "e": 437.57,
+      "t": "He tells you the only way to defeat the massive Colossus of Rhodes is",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 437.57,
+      "e": 440.69,
+      "t": "to pour every drop of your godhood into the Blade of Olympus.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 440.69,
+      "e": 443.37,
+      "t": "Desperate and blinded by pride, you obey.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 443.37,
+      "e": 446.09,
+      "t": "You drain your immortality into the glowing blue steel,",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 446.09,
+      "e": 448.17,
+      "t": "defeat the Colossus, and collapse—mortal, bleeding,",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 448.17,
+      "e": 450.11,
+      "t": "and crushed beneath a falling bronze hand.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 450.11,
+      "e": 451.82,
+      "t": "Zeus steps out of the dust,",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 451.82,
+      "e": 453.48,
+      "t": "picks up the Blade of Olympus,",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 453.48,
+      "e": 456.24,
+      "t": "and reveals the truth: he was never your savior.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 456.24,
+      "e": 457.55,
+      "t": "He fears you.",
+      "cues": [
+        "VFX: NegativeImpactFrame",
+        "SFX: sword_clash"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 457.55,
+      "e": 458.43,
+      "t": "You refuse to kneel.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 458.43,
+      "e": 463.65,
+      "t": "With your last mortal breath, you spit defiance in the King of Olympus's face—and",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 463.65,
+      "e": 465.4,
+      "t": "Zeus drives the Blade of Olympus straight through your abdomen.",
+      "cues": [
+        "VFX: ScreenCrack",
+        "SFX: heavy_impact"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 465.4,
+      "e": 468.95,
+      "t": "He watches the light fade from your eyes as ghostly hands drag your soul",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 468.95,
+      "e": 471.07,
+      "t": "down toward the pit of Hades.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 471.07,
+      "e": 475.43,
+      "t": "Yet death has never known how to keep you in a cage.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 475.43,
+      "e": 479.27,
+      "t": "Gaia, the Mother of the Titans, speaks to you from the earth itself.",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 479.27,
+      "e": 482.49,
+      "t": "She reminds you of the titan blood and hatred burning in your veins,",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 482.49,
+      "e": 486.0,
+      "t": "heals your mortal wound, and commands you to find the Sisters of Fate.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 486.0,
+      "e": 488.46,
+      "t": "You ride Pegasus across frozen peaks,",
+      "cues": []
+    },
+    {
+      "i": 29,
+      "s": 488.46,
+      "e": 491.18,
+      "t": "tear through cursed heroes like Perseus and Icarus,",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 491.18,
+      "e": 493.25,
+      "t": "and carve your way into the Loom Chamber at the edge of time.",
+      "cues": [
+        "VFX: SpeedLines",
+        "SFX: blade_whirl"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 493.25,
+      "e": 496.66,
+      "t": "One by one, you slay Clotho, Lakhesis, and Atropos.",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 496.66,
+      "e": 500.01,
+      "t": "You seize the Threads of Time and pull the weave backward.",
+      "cues": [
+        "VFX: RewindOverlay",
+        "SFX: rewind_whoosh"
+      ]
+    },
+    {
+      "i": 33,
+      "s": 500.01,
+      "e": 505.64,
+      "t": "You step straight back into the exact second Zeus impaled you on the ruins of Rhodes.",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 505.64,
+      "e": 508.05,
+      "t": "You knock the Blade of Olympus from his stunned grip and clash with the",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 508.05,
+      "e": 512.61,
+      "t": "King of Heaven until Athena throws herself between your blade and her father.",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 512.61,
+      "e": 514.27,
+      "t": "As she bleeds out in your arms,",
+      "cues": []
+    },
+    {
+      "i": 37,
+      "s": 514.27,
+      "e": 516.83,
+      "t": "she whispers the truth Callisto died protecting:",
+      "cues": []
+    },
+    {
+      "i": 38,
+      "s": 516.83,
+      "e": 520.88,
+      "t": "Zeus is your father, and he murdered you out of the exact same paranoia",
+      "cues": []
+    },
+    {
+      "i": 39,
+      "s": 520.88,
+      "e": 523.32,
+      "t": "that drove Cronos to devour his own children.",
+      "cues": []
+    },
+    {
+      "i": 40,
+      "s": 523.32,
+      "e": 524.76,
+      "t": "You do not soften.",
+      "cues": []
+    },
+    {
+      "i": 41,
+      "s": 524.76,
+      "e": 525.91,
+      "t": "You do not hesitate.",
+      "cues": []
+    },
+    {
+      "i": 42,
+      "s": 525.91,
+      "e": 530.83,
+      "t": "You return to the Loom, pull Gaia and the Titans out of the ancient",
+      "cues": []
+    },
+    {
+      "i": 43,
+      "s": 530.83,
+      "e": 532.77,
+      "t": "Great War into the present day,",
+      "cues": []
+    },
+    {
+      "i": 44,
+      "s": 532.77,
+      "e": 534.87,
+      "t": "and climb Gaia's massive shoulder as the Titans scale Mount Olympus itself.",
+      "cues": [
+        "CAM: Wide"
+      ]
+    }
+  ]
+}

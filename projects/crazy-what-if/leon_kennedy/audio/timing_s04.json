@@ -1,0 +1,254 @@
+{
+  "section": 4,
+  "title": "III · The Last Train",
+  "start": 193.42,
+  "end": 245.56,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 193.62,
+      "e": 196.47,
+      "t": "Under the city, Umbrella has a secret lab.",
+      "cues": [
+        "TR: flash"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 196.47,
+      "e": 197.79,
+      "t": "Of course it does.",
+      "cues": [
+        "LABEL: Umbrella lab / under the city",
+        "FACE: Leon skeptical",
+        "ASIDE: Leon's flat, unimpressed stare"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 197.79,
+      "e": 200.85,
+      "t": "Normally, a shift ends and you go home.",
+      "cues": [
+        "FACE: Leon tired",
+        "PAUSE 0.5"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 200.85,
+      "e": 202.6,
+      "t": "There is no home anymore.",
+      "cues": [
+        "KEY: NO HOME ANYMORE",
+        "FACE: Leon sad"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 202.6,
+      "e": 205.65,
+      "t": "At the edge of a shaft, Ada reaches for you.",
+      "cues": [
+        "FACE: Ada scared",
+        "FACE: Leon furious"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 205.65,
+      "e": 207.18,
+      "t": "Her hand slips.",
+      "cues": [
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 207.18,
+      "e": 209.07,
+      "t": "She falls into the dark.",
+      "cues": [
+        "SFX: wind_fall",
+        "PAUSE 0.8",
+        "FACE: Leon grief"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 209.07,
+      "e": 210.63,
+      "t": "Remember this.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 210.63,
+      "e": 212.43,
+      "t": "You never see her land.",
+      "cues": [
+        "KEY: YOU NEVER SEE HER LAND"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 212.43,
+      "e": 215.66,
+      "t": "You, Claire and Sherry make the last train out.",
+      "cues": [
+        "MAP-ROUTE: lab; tunnel; outskirts",
+        "KEY: THE LAST TRAIN OUT"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 215.66,
+      "e": 220.27,
+      "t": "On October first, the government erases Raccoon City with a missile.",
+      "cues": [
+        "NEWS: Raccoon Times / CITY DESTROYED",
+        "VFX: FlashPop",
+        "PAUSE 1.2",
+        "SOURCE: Resident Evil 3 · 1999"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 220.27,
+      "e": 221.17,
+      "t": "Twenty-one years old.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 221.17,
+      "e": 223.76,
+      "t": "One day on the job.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 223.76,
+      "e": 223.48,
+      "t": "One city gone.",
+      "cues": [
+        "TALLY: 1 / days on the job",
+        "COUNT: Cities lost 1 / 1"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 223.48,
+      "e": 225.08,
+      "t": "Remember that cloud.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 225.08,
+      "e": 226.44,
+      "t": "You'll be back here.",
+      "cues": [
+        "KEY: YOU'LL BE BACK HERE"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 226.44,
+      "e": 231.28,
+      "t": "Afterwards, a man in a suit sits across a table from you.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 231.28,
+      "e": 230.89,
+      "t": "Adam Benford.",
+      "cues": [
+        "LABEL: Adam Benford / government recruiter",
+        "FACE: Benford calm talk",
+        "FACE: Leon tired",
+        "SOURCE: Resident Evil 6 · 2012"
+      ]
+    },
+    {
+      "i": 18,
+      "s": 230.89,
+      "e": 232.49,
+      "t": "Remember his face.",
+      "cues": [
+        "KEY: REMEMBER HIS FACE",
+        "FACE: Benford tender"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 232.49,
+      "e": 233.78,
+      "t": "The deal is simple.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 233.78,
+      "e": 234.91,
+      "t": "The government keeps Sherry safe.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 234.91,
+      "e": 238.18,
+      "t": "You work for the government.",
+      "cues": [
+        "LIST: The deal / Sherry: protected; you: hired; vacation: no",
+        "FACE: Benford determined talk",
+        "FACE: Leon skeptical"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 238.18,
+      "e": 239.73,
+      "t": "Nobody calls it a trade.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 239.73,
+      "e": 241.37,
+      "t": "Everybody knows it's a trade.",
+      "cues": [
+        "KEY: EVERYBODY KNOWS (it's a trade)",
+        "ASIDE: magnifying glass over tiny fine print"
+      ]
+    },
+    {
+      "i": 24,
+      "s": 241.37,
+      "e": 242.33,
+      "t": "You sign.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 242.33,
+      "e": 243.55,
+      "t": "Sherry's safe.",
+      "cues": [
+        "FACE: Leon determined",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 243.55,
+      "e": 245.29,
+      "t": "And you now belong to Uncle Sam.",
+      "cues": [
+        "KEY: PROPERTY OF UNCLE SAM",
+        "FACE: Leon tired"
+      ]
+    }
+  ]
+}

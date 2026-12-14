@@ -1,0 +1,14 @@
+{
+  "voice": "elevenlabs_CEk19gZzrvj6r9iRHIaG",
+  "speed": "1.1",
+  "spell": {
+    "Mr\\. X": "Mister X",
+    "L\u00e9on: The Professional": "L\u00e9on, The Professional"
+  },
+  "post": {
+    "target_wpm": 165,
+    "max_pause": 0.8,
+    "keep_pause": 0.32,
+    "section_gap": 1.5
+  }
+}

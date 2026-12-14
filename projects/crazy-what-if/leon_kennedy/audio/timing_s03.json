@@ -1,0 +1,329 @@
+{
+  "section": 3,
+  "title": "II · The Museum Precinct",
+  "start": 133.05,
+  "end": 191.92,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 133.27,
+      "e": 136.13,
+      "t": "The Raccoon Police Department is a converted art museum.",
+      "cues": [
+        "TR: whip",
+        "AMBIENT: night / moonlight",
+        "LABEL: R.P.D. / former art museum",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 136.13,
+      "e": 136.41,
+      "t": "Statues.",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 136.41,
+      "e": 136.98,
+      "t": "Hidden passages.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 136.98,
+      "e": 138.35,
+      "t": "Puzzles that open doors.",
+      "cues": [
+        "KEY: PUZZLES THAT OPEN DOORS",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 138.35,
+      "e": 140.0,
+      "t": "For security, apparently.",
+      "cues": [
+        "FACE: Leon skeptical",
+        "ASIDE: stone medallion puzzle with a missing piece"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 140.0,
+      "e": 141.44,
+      "t": "Normally, a rookie cop does paperwork.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 141.44,
+      "e": 143.75,
+      "t": "Your paperwork is a map with no exits.",
+      "cues": [
+        "KEY: A MAP WITH NO EXITS",
+        "FACE: Leon tired"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 143.75,
+      "e": 146.04,
+      "t": "Lieutenant Marvin Branagh is on the floor, wounded.",
+      "cues": [
+        "FACE: Marvin pain",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 146.04,
+      "e": 148.79,
+      "t": "He hands you his combat knife.",
+      "cues": [
+        "LABEL: Lt. Marvin Branagh / R.P.D.",
+        "INV+: knife",
+        "FACE: Marvin determined talk"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 148.79,
+      "e": 150.55,
+      "t": "Hold on to that knife.",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 150.55,
+      "e": 152.21,
+      "t": "It matters, six years from now.",
+      "cues": [
+        "KEY: HOLD ON TO THAT KNIFE",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 152.21,
+      "e": 154.26,
+      "t": "Marvin has been bitten.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 154.26,
+      "e": 155.55,
+      "t": "He tells you to go on without him.",
+      "cues": [
+        "FACE: Marvin grief talk",
+        "FACE: Leon sad",
+        "PAUSE 0.6"
+      ]
+    },
+    {
+      "i": 13,
+      "s": 155.55,
+      "e": 157.46,
+      "t": "You go.",
+      "cues": [
+        "FACE: Leon grief"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 157.46,
+      "e": 158.43,
+      "t": "Then you hear footsteps.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 158.43,
+      "e": 159.88,
+      "t": "Heavy, patient footsteps.",
+      "cues": [
+        "SFX: heavy_steps",
+        "HUD: Threat 40",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 159.88,
+      "e": 164.44,
+      "t": "A giant in a trench coat and a fedora.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 164.44,
+      "e": 163.93,
+      "t": "A Tyrant.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 163.93,
+      "e": 165.44,
+      "t": "Everyone calls him Mr.",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 165.44,
+      "e": 166.18,
+      "t": "X.",
+      "cues": [
+        "LABEL: Mr. X / Tyrant, never runs",
+        "HUD: Threat 90",
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 166.18,
+      "e": 167.46,
+      "t": "He never runs.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 167.46,
+      "e": 168.67,
+      "t": "He doesn't need to.",
+      "cues": [
+        "KEY: HE NEVER RUNS (he doesn't need to)",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 168.67,
+      "e": 169.83,
+      "t": "Next, you meet Ada Wong.",
+      "cues": [
+        "FACE: Ada smug"
+      ]
+    },
+    {
+      "i": 23,
+      "s": 169.83,
+      "e": 174.29,
+      "t": "She says she works for the F.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 174.29,
+      "e": 173.59,
+      "t": "B.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 173.59,
+      "e": 173.87,
+      "t": "I.",
+      "cues": [
+        "LABEL: Ada Wong / \"F.B.I.\" (sure)",
+        "TAG: RED FLAG",
+        "FACE: Ada calm talk",
+        "FACE: Leon skeptical"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 173.87,
+      "e": 176.49,
+      "t": "She does not work for the F.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 176.49,
+      "e": 177.1,
+      "t": "B.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 177.1,
+      "e": 177.39,
+      "t": "I.",
+      "cues": [
+        "KEY: NOT THE F.B.I.",
+        "FACE: Ada smug",
+        "ASIDE: badge with the letters drawn on in marker"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 177.39,
+      "e": 180.68,
+      "t": "Down below, a scientist named Annette Birkin opens fire on Ada.",
+      "cues": [
+        "FACE: Ada shocked!"
+      ]
+    },
+    {
+      "i": 30,
+      "s": 180.68,
+      "e": 183.62,
+      "t": "You jump in front of the bullet.",
+      "cues": [
+        "SFX: gunshot",
+        "VFX: NegativeImpactFrame",
+        "KEY: YOU TAKE THE BULLET",
+        "FACE: Leon pain"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 183.62,
+      "e": 184.89,
+      "t": "Then there's Sherry, Annette's little girl.",
+      "cues": [
+        "FACE: Sherry scared"
+      ]
+    },
+    {
+      "i": 32,
+      "s": 184.89,
+      "e": 187.61,
+      "t": "Her father keeps mutating into something worse.",
+      "cues": [
+        "LABEL: Sherry Birkin / twelve, braver than you",
+        "FACE: Leon tender"
+      ]
+    },
+    {
+      "i": 33,
+      "s": 187.61,
+      "e": 188.92,
+      "t": "Remember Sherry.",
+      "cues": [
+        "KEY: REMEMBER SHERRY"
+      ]
+    },
+    {
+      "i": 34,
+      "s": 188.92,
+      "e": 190.41,
+      "t": "Day one isn't over.",
+      "cues": []
+    },
+    {
+      "i": 35,
+      "s": 190.41,
+      "e": 191.54,
+      "t": "Not even close.",
+      "cues": [
+        "KEY: DAY ONE ISN'T OVER",
+        "FACE: Leon determined"
+      ]
+    }
+  ]
+}

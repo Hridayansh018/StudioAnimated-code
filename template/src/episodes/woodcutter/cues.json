@@ -1,0 +1,14 @@
+{
+  "_doc": "Single source of truth for impact timing. Scenes read trigger frames from here (kit.cueFrame) and tools/mix_audio.py places SFX at the same instants. t = global seconds; optional every/until repeat a cue. sfx = key into the episode mix.json sfx_map.",
+  "cues": [
+    { "id": "chop", "t": 0.6333, "every": 1.5, "until": 8.0, "sfx": "axe_chop_wood", "gain_db": -7 },
+    { "id": "whip_8", "t": 7.8333, "sfx": "whoosh_short", "gain_db": -9 },
+    { "id": "slip", "t": 8.6667, "sfx": "slip_whoosh", "gain_db": -5 },
+    { "id": "splash", "t": 10.1667, "sfx": "water_splash_big", "gain_db": -2 },
+    { "id": "spirit_rise", "t": 25.1667, "sfx": "magic_rise_shimmer", "gain_db": -6 },
+    { "id": "gold_offer", "t": 29.0, "sfx": "soft_chime", "gain_db": -12 },
+    { "id": "whip_37", "t": 36.8333, "sfx": "whoosh_short", "gain_db": -9 },
+    { "id": "silver_swap", "t": 37.8, "sfx": "metal_shing", "gain_db": -7 },
+    { "id": "reward", "t": 46.1333, "sfx": "reward_chime", "gain_db": -5 }
+  ]
+}

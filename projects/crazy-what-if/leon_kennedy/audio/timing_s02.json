@@ -1,0 +1,285 @@
+{
+  "section": 2,
+  "title": "I · The Late Shift",
+  "start": 69.26,
+  "end": 131.55,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 69.48,
+      "e": 70.63,
+      "t": "September twenty-ninth, nineteen ninety-eight.",
+      "cues": [
+        "TR: whip",
+        "YEAR: 1998",
+        "AMBIENT: night / neon",
+        "SOURCE: Resident Evil 2 · 2019"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 70.63,
+      "e": 70.92,
+      "t": "Night.",
+      "cues": [
+        "KEY: SEPT 29, 1998"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 70.92,
+      "e": 75.36,
+      "t": "Normally, a rookie shows up early, irons the uniform and fetches the coffee.",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 75.36,
+      "e": 76.17,
+      "t": "You?",
+      "cues": [
+        "FACE: Leon embarrassed",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 76.17,
+      "e": 78.03,
+      "t": "You're driving in hours late.",
+      "cues": [
+        "KEY: HOURS LATE (day one)"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 78.03,
+      "e": 78.74,
+      "t": "Why?",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 78.74,
+      "e": 81.3,
+      "t": "That depends on which version of reality you ask.",
+      "cues": [
+        "SPLIT: 1998 guide / 2019 remake",
+        "FACE: Leon skeptical"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 81.3,
+      "e": 86.88,
+      "t": "The original guide says your girlfriend dumped you, you drank, and you overslept.",
+      "cues": [
+        "KEY: DUMPED. DRANK. OVERSLEPT.",
+        "FACE: Leon sad"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 86.88,
+      "e": 89.01,
+      "t": "The remake keeps it simpler.",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 89.01,
+      "e": 88.7,
+      "t": "You're just late.",
+      "cues": [
+        "KEY: JUST LATE",
+        "FACE: Leon embarrassed",
+        "ASIDE: alarm clock lying face-down"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 88.7,
+      "e": 91.06,
+      "t": "Either way, you roll into town.",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 91.06,
+      "e": 94.07,
+      "t": "And the town is eating itself.",
+      "cues": [
+        "CAM: PushIn",
+        "KEY: THE TOWN IS EATING ITSELF",
+        "FACE: Leon scared"
+      ]
+    },
+    {
+      "i": 12,
+      "s": 94.07,
+      "e": 98.48,
+      "t": "You stop at a gas station on the edge of the city.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 98.48,
+      "e": 99.93,
+      "t": "Inside, somebody is having a very bad night.",
+      "cues": [
+        "SFX: zombie_groan",
+        "KEY: A VERY BAD NIGHT",
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 99.93,
+      "e": 101.66,
+      "t": "That's where you meet Claire Redfield.",
+      "cues": [
+        "LABEL: Claire Redfield / college student, looking for her brother",
+        "FACE: Claire determined",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 15,
+      "s": 101.66,
+      "e": 103.63,
+      "t": "She's in town looking for her brother.",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 103.63,
+      "e": 107.49,
+      "t": "You're in town looking for your job.",
+      "cues": [
+        "KEY: SHE WANTS HER BROTHER. YOU WANT YOUR JOB."
+      ]
+    },
+    {
+      "i": 17,
+      "s": 107.49,
+      "e": 109.62,
+      "t": "You both jump into your police cruiser.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 109.62,
+      "e": 113.0,
+      "t": "Then a tanker truck comes screaming down the road.",
+      "cues": [
+        "SFX: crash_explosion",
+        "VFX: FlashPop",
+        "KEY: TANKER TRUCK",
+        "FACE: Leon shocked!",
+        "FACE: Claire shocked!"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 113.0,
+      "e": 113.91,
+      "t": "Fire, everywhere.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 113.91,
+      "e": 114.83,
+      "t": "You shout through the flames.",
+      "cues": [
+        "FACE: Leon furious talk"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 114.83,
+      "e": 116.59,
+      "t": "Meet at the police station.",
+      "cues": [
+        "BUBBLE: \"Meet at the station!\""
+      ]
+    },
+    {
+      "i": 22,
+      "s": 116.59,
+      "e": 118.22,
+      "t": "Day one, hour one.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 118.22,
+      "e": 120.26,
+      "t": "Your car is gone.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 120.26,
+      "e": 121.56,
+      "t": "Your partner is gone.",
+      "cues": [
+        "COUNT: Partners 0 / 1",
+        "FACE: Leon sad",
+        "PAUSE 0.5"
+      ]
+    },
+    {
+      "i": 25,
+      "s": 121.56,
+      "e": 123.04,
+      "t": "Rating this start?",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 123.04,
+      "e": 126.12,
+      "t": "A solid two out of ten.",
+      "cues": [
+        "KEY: 2/10 (generous)",
+        "FACE: Leon skeptical",
+        "ASIDE: scorecard held up by a zombie"
+      ]
+    },
+    {
+      "i": 27,
+      "s": 126.12,
+      "e": 127.22,
+      "t": "Good news, though.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 127.22,
+      "e": 128.73,
+      "t": "The station is close.",
+      "cues": [
+        "FACE: Leon calm",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 128.73,
+      "e": 129.77,
+      "t": "Bad news?",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 129.77,
+      "e": 131.21,
+      "t": "It used to be a museum.",
+      "cues": [
+        "KEY: IT USED TO BE A MUSEUM",
+        "FACE: Leon skeptical"
+      ]
+    }
+  ]
+}

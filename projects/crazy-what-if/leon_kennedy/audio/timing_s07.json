@@ -1,0 +1,272 @@
+{
+  "section": 7,
+  "title": "VI · The Island",
+  "start": 371.1,
+  "end": 435.08,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 371.31,
+      "e": 375.02,
+      "t": "Normally, escort missions go from point A to point B.",
+      "cues": [
+        "TR: whip"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 375.02,
+      "e": 377.19,
+      "t": "Yours goes village, castle, island.",
+      "cues": [
+        "MAP-ROUTE: village; castle; island",
+        "KEY: VILLAGE → CASTLE → ISLAND",
+        "FACE: Leon determined",
+        "FACE: Ashley scared"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 377.19,
+      "e": 380.54,
+      "t": "The castle belongs to Ramon Salazar, a tiny castellan with a very big castle.",
+      "cues": [
+        "KEY: TINY OWNER (huge castle)"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 380.54,
+      "e": 385.07,
+      "t": "On the castle walls, you spot a figure in red.",
+      "cues": [
+        "FACE: Ada smug",
+        "PAUSE 0.6",
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 385.07,
+      "e": 389.19,
+      "t": "Remember how you never saw her land?",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 389.19,
+      "e": 391.45,
+      "t": "Ada Wong is very much alive.",
+      "cues": [
+        "PHOTO: Ada Wong / not dead, apparently",
+        "KEY: VERY MUCH ALIVE",
+        "FACE: Leon skeptical",
+        "ASIDE: Leon double take"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 391.45,
+      "e": 392.84,
+      "t": "Then an old friend.",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 392.84,
+      "e": 394.23,
+      "t": "Jack Krauser.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 394.23,
+      "e": 395.9,
+      "t": "Not dead either.",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 395.9,
+      "e": 397.54,
+      "t": "Working for the other side.",
+      "cues": [
+        "LABEL: Jack Krauser / back from the dead",
+        "FACE: Krauser smug talk",
+        "FACE: Leon angry"
+      ]
+    },
+    {
+      "i": 10,
+      "s": 397.54,
+      "e": 399.08,
+      "t": "Remember Marvin's knife?",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 399.08,
+      "e": 400.52,
+      "t": "This is what it was for.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 400.52,
+      "e": 402.53,
+      "t": "You fight him blade against blade.",
+      "cues": [
+        "SFX: knife_clash",
+        "VFX: FlashPop",
+        "KEY: BLADE AGAINST BLADE",
+        "FACE: Leon furious",
+        "FACE: Krauser furious"
+      ]
+    },
+    {
+      "i": 13,
+      "s": 402.53,
+      "e": 404.14,
+      "t": "And remember Krauser's arm?",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 404.14,
+      "e": 405.38,
+      "t": "It's a weapon now.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 405.38,
+      "e": 406.66,
+      "t": "A literal blade.",
+      "cues": [
+        "KEY: A LITERAL BLADE",
+        "FACE: Krauser roar",
+        "FACE: Leon shocked!"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 406.66,
+      "e": 407.55,
+      "t": "You win.",
+      "cues": [
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 17,
+      "s": 407.55,
+      "e": 411.72,
+      "t": "Then you lie down under a laser and burn the parasite out of your own body.",
+      "cues": [
+        "SFX: laser",
+        "FACE: Leon pain",
+        "PAUSE 0.5"
+      ]
+    },
+    {
+      "i": 18,
+      "s": 411.72,
+      "e": 414.98,
+      "t": "Self care looks different for you.",
+      "cues": [
+        "KEY: SELF CARE (with lasers)",
+        "FACE: Leon tired",
+        "ASIDE: laser beam and a squealing parasite"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 414.98,
+      "e": 418.74,
+      "t": "Final boss: the cult leader, Osmund Saddler, now a towering monster.",
+      "cues": [
+        "LABEL: Osmund Saddler / cult leader, very tall now",
+        "FACE: Saddler smug",
+        "FACE: Leon determined",
+        "HUD: Boss 100"
+      ]
+    },
+    {
+      "i": 20,
+      "s": 418.74,
+      "e": 420.58,
+      "t": "Ada throws you a rocket launcher.",
+      "cues": []
+    },
+    {
+      "i": 21,
+      "s": 420.58,
+      "e": 422.12,
+      "t": "Normal colleague behaviour.",
+      "cues": [
+        "INV+: rocket launcher",
+        "SFX: explosion",
+        "KEY: NORMAL COLLEAGUE BEHAVIOUR",
+        "FACE: Ada smug",
+        "FACE: Leon furious"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 422.12,
+      "e": 423.93,
+      "t": "Saddler goes up in flames.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 423.93,
+      "e": 426.71,
+      "t": "Ada takes the parasite sample and flies off.",
+      "cues": [
+        "HUD: Boss 0",
+        "FACE: Ada smug",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 24,
+      "s": 426.71,
+      "e": 426.51,
+      "t": "Classic Ada.",
+      "cues": [
+        "KEY: CLASSIC ADA",
+        "FACE: Leon skeptical"
+      ]
+    },
+    {
+      "i": 25,
+      "s": 426.51,
+      "e": 431.25,
+      "t": "You and Ashley escape on a jet ski through a collapsing tunnel.",
+      "cues": [
+        "KEY: JET SKI ESCAPE",
+        "FACE: Leon determined",
+        "FACE: Ashley scared"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 431.25,
+      "e": 433.09,
+      "t": "Two outbreaks in six years.",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 433.09,
+      "e": 434.78,
+      "t": "Surely they give you a week off.",
+      "cues": [
+        "COUNT: Outbreaks survived 2",
+        "KEY: A WEEK OFF? (surely)",
+        "FACE: Leon happy"
+      ]
+    }
+  ]
+}

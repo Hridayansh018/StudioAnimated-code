@@ -1,0 +1,377 @@
+{
+  "section": 1,
+  "title": "The Ashes and the Cradle",
+  "start": 0.0,
+  "end": 138.7,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 0.0,
+      "e": 1.48,
+      "t": "Look down at your hands.",
+      "cues": [
+        "CAM: PushIn"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 1.48,
+      "e": 3.64,
+      "t": "Your skin is not flesh-colored anymore.",
+      "cues": []
+    },
+    {
+      "i": 2,
+      "s": 3.64,
+      "e": 6.06,
+      "t": "It is the color of cold fireplace ash,",
+      "cues": []
+    },
+    {
+      "i": 3,
+      "s": 6.06,
+      "e": 10.52,
+      "t": "chalky and pale, clinging to every ridge of your knuckles like dried bone dust.",
+      "cues": []
+    },
+    {
+      "i": 4,
+      "s": 10.52,
+      "e": 14.22,
+      "t": "Around both forearms, thick iron scars spiral into your meat where molten chains once",
+      "cues": []
+    },
+    {
+      "i": 5,
+      "s": 14.22,
+      "e": 15.38,
+      "t": "burned themselves straight into the bone.",
+      "cues": [
+        "VFX: ChromaticSplit",
+        "SFX: chain_rattle"
+      ]
+    },
+    {
+      "i": 6,
+      "s": 15.38,
+      "e": 17.39,
+      "t": "If you scrub them in a river until your skin bleeds,",
+      "cues": []
+    },
+    {
+      "i": 7,
+      "s": 17.39,
+      "e": 19.9,
+      "t": "the white never washes off.",
+      "cues": []
+    },
+    {
+      "i": 8,
+      "s": 19.9,
+      "e": 21.67,
+      "t": "Because it is not paint.",
+      "cues": []
+    },
+    {
+      "i": 9,
+      "s": 21.67,
+      "e": 23.1,
+      "t": "It is your wife and your daughter,",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 23.1,
+      "e": 27.91,
+      "t": "fused to your body by a curse so you can never close your eyes",
+      "cues": []
+    },
+    {
+      "i": 11,
+      "s": 27.91,
+      "e": 29.43,
+      "t": "without wearing their grave.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 29.43,
+      "e": 31.76,
+      "t": "Before you ever held a god-killing blade,",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 31.76,
+      "e": 33.3,
+      "t": "before Olympus burned or snow fell over Midgard,",
+      "cues": []
+    },
+    {
+      "i": 14,
+      "s": 33.3,
+      "e": 37.07,
+      "t": "you were simply a boy screaming in the dirt of Sparta.",
+      "cues": [
+        "VFX: GlitchRewind",
+        "SFX: rewind_whoosh"
+      ]
+    },
+    {
+      "i": 15,
+      "s": 37.07,
+      "e": 39.03,
+      "t": "You open your eyes to bronze shields,",
+      "cues": []
+    },
+    {
+      "i": 16,
+      "s": 39.03,
+      "e": 42.53,
+      "t": "sun-baked stone, and the merciless discipline of the Spartan Agoge.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 42.53,
+      "e": 45.56,
+      "t": "You do not know that your father is Zeus, King of Olympus.",
+      "cues": []
+    },
+    {
+      "i": 18,
+      "s": 45.56,
+      "e": 48.96,
+      "t": "Your mother, Callisto, keeps that secret locked behind her teeth because speaking it aloud",
+      "cues": []
+    },
+    {
+      "i": 19,
+      "s": 48.96,
+      "e": 52.35,
+      "t": "would bring heaven's lightning down onto your crib.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 52.35,
+      "e": 55.75,
+      "t": "All you know is hunger, wooden spears, bruised ribs, and your younger brother, Deimos.",
+      "cues": [
+        "CAM: Wide"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 55.75,
+      "e": 59.5,
+      "t": "Deimos is smaller than you, faster in the brush,",
+      "cues": []
+    },
+    {
+      "i": 22,
+      "s": 59.5,
+      "e": 63.29,
+      "t": "and marked from birth by a sweeping crimson birthmark across his left eye, shoulder, and chest.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 63.29,
+      "e": 65.96,
+      "t": "The elders whisper about it in the dark.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 65.96,
+      "e": 70.13,
+      "t": "An oracle once warned that a marked warrior would bring down the gods of Olympus.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 70.13,
+      "e": 71.96,
+      "t": "You do not care about prophecies.",
+      "cues": []
+    },
+    {
+      "i": 26,
+      "s": 71.96,
+      "e": 75.8,
+      "t": "You only care that when the older boys corner Deimos in the training pit,",
+      "cues": []
+    },
+    {
+      "i": 27,
+      "s": 75.8,
+      "e": 79.63,
+      "t": "you step in front of him and take the beating yourself.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 79.63,
+      "e": 81.94,
+      "t": "Then comes the night the sky splits open.",
+      "cues": [
+        "VFX: FlashPop",
+        "SFX: thunder_crack"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 81.94,
+      "e": 85.96,
+      "t": "Ares, the God of War, descends into Sparta with Athena at his side,",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 85.96,
+      "e": 88.02,
+      "t": "hunting the marked warrior from the prophecy.",
+      "cues": []
+    },
+    {
+      "i": 31,
+      "s": 88.02,
+      "e": 90.64,
+      "t": "You watch them seize Deimos by the throat.",
+      "cues": []
+    },
+    {
+      "i": 32,
+      "s": 90.64,
+      "e": 91.98,
+      "t": "You are barely a child, barefoot in the mud,",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 91.98,
+      "e": 96.45,
+      "t": "armed with nothing more than a wooden practice stick and blind fury.",
+      "cues": []
+    },
+    {
+      "i": 34,
+      "s": 96.45,
+      "e": 98.03,
+      "t": "You charge a literal god.",
+      "cues": [
+        "VFX: SpeedLines",
+        "CAM: CrashZoom"
+      ]
+    },
+    {
+      "i": 35,
+      "s": 98.03,
+      "e": 99.82,
+      "t": "Ares does not even draw a sword.",
+      "cues": []
+    },
+    {
+      "i": 36,
+      "s": 99.82,
+      "e": 101.69,
+      "t": "He backhands you across the courtyard,",
+      "cues": []
+    },
+    {
+      "i": 37,
+      "s": 101.69,
+      "e": 104.74,
+      "t": "and his armored gauntlet tears open the flesh above your right eye.",
+      "cues": [
+        "VFX: NegativeImpactFrame",
+        "SFX: flesh_slash"
+      ]
+    },
+    {
+      "i": 38,
+      "s": 104.74,
+      "e": 107.22,
+      "t": "You hit the stones tasting iron and dust,",
+      "cues": []
+    },
+    {
+      "i": 39,
+      "s": 107.22,
+      "e": 110.13,
+      "t": "screaming as Ares drags your brother into the clouds.",
+      "cues": []
+    },
+    {
+      "i": 40,
+      "s": 110.13,
+      "e": 111.97,
+      "t": "You never see Deimos again.",
+      "cues": []
+    },
+    {
+      "i": 41,
+      "s": 111.97,
+      "e": 115.08,
+      "t": "Believing him dead, you walk to a tattooist's brazier and have the exact crimson",
+      "cues": []
+    },
+    {
+      "i": 42,
+      "s": 115.08,
+      "e": 119.03,
+      "t": "pattern of your brother's birthmark inked over your left eye,",
+      "cues": []
+    },
+    {
+      "i": 43,
+      "s": 119.03,
+      "e": 120.21,
+      "t": "across your shoulder, and down your back.",
+      "cues": []
+    },
+    {
+      "i": 44,
+      "s": 120.21,
+      "e": 122.86,
+      "t": "From that afternoon forward, your face carries two vows:",
+      "cues": []
+    },
+    {
+      "i": 45,
+      "s": 122.86,
+      "e": 127.93,
+      "t": "a jagged scar over your right eye from the god who robbed you,",
+      "cues": []
+    },
+    {
+      "i": 46,
+      "s": 127.93,
+      "e": 131.47,
+      "t": "and a red brand over your left eye for the brother you failed to save.",
+      "cues": []
+    },
+    {
+      "i": 47,
+      "s": 131.47,
+      "e": 134.05,
+      "t": "Every time you catch your reflection in a bronze shield,",
+      "cues": []
+    },
+    {
+      "i": 48,
+      "s": 134.05,
+      "e": 137.43,
+      "t": "both eyes remind you that mercy is a lie told by people strong enough",
+      "cues": []
+    },
+    {
+      "i": 49,
+      "s": 137.43,
+      "e": 138.42,
+      "t": "to survive without it.",
+      "cues": []
+    }
+  ]
+}

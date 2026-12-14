@@ -1,0 +1,32 @@
+{
+  "title": "Leon S01 Preview",
+  "duration": 67.76,
+  "fps": 24,
+  "cues": {
+    "s1_start": 0.2,
+    "s1_survive": 3.21,
+    "s1_day_one": 5.86,
+    "s2_start": 7.34,
+    "s2_shoot": 10.66,
+    "s2_diff": 13.5,
+    "s3_start": 14.68,
+    "s3_first_day": 18.5,
+    "s4_start": 19.94,
+    "s4_hair": 24.22,
+    "s5_start": 25.42,
+    "s5_stamp": 26.8,
+    "s5_blank": 29.68,
+    "s6_start": 34.4,
+    "s6_fringe": 36.2,
+    "s6_coffee": 38.75,
+    "s7_start": 42.13,
+    "s7_hair": 45.3,
+    "s7_movie": 46.2,
+    "s8_start": 49.74,
+    "s8_slash": 54.94,
+    "s9_start": 57.98,
+    "s9_map": 59.5,
+    "s10_start": 62.89,
+    "s10_late": 66.13
+  }
+}

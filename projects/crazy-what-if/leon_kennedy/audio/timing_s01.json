@@ -1,0 +1,323 @@
+{
+  "section": 1,
+  "title": "Prologue: Day Zero",
+  "start": 0.0,
+  "end": 67.76,
+  "chunks": [
+    {
+      "i": 0,
+      "s": 0.2,
+      "e": 3.21,
+      "t": "Born as Leon Kennedy, here's your career path.",
+      "cues": [
+        "TR: dip",
+        "SOURCE: Resident Evil 2 · 1998",
+        "LIST: Your career path / survive a city that gets erased; rescue the President's daughter; shoot a President",
+        "FACE: Leon determined"
+      ]
+    },
+    {
+      "i": 1,
+      "s": 3.21,
+      "e": 5.86,
+      "t": "Survive a city that gets wiped off the map.",
+      "cues": [
+        "KEY: SURVIVE A CITY"
+      ]
+    },
+    {
+      "i": 2,
+      "s": 5.86,
+      "e": 7.34,
+      "t": "On your first day.",
+      "cues": [
+        "KEY: DAY ONE (literally)",
+        "PAUSE 0.3"
+      ]
+    },
+    {
+      "i": 3,
+      "s": 7.34,
+      "e": 10.66,
+      "t": "Rescue the President's daughter from a cult in rural Spain.",
+      "cues": [
+        "KEY: RESCUE THE PRESIDENT'S DAUGHTER",
+        "PAUSE 0.3"
+      ]
+    },
+    {
+      "i": 4,
+      "s": 10.66,
+      "e": 12.04,
+      "t": "Shoot a President.",
+      "cues": [
+        "KEY: SHOOT A PRESIDENT",
+        "FACE: Leon grief"
+      ]
+    },
+    {
+      "i": 5,
+      "s": 12.04,
+      "e": 13.5,
+      "t": "A different President.",
+      "cues": []
+    },
+    {
+      "i": 6,
+      "s": 13.5,
+      "e": 14.68,
+      "t": "Long story.",
+      "cues": [
+        "KEY: DIFFERENT PRESIDENT (long story)"
+      ]
+    },
+    {
+      "i": 7,
+      "s": 14.68,
+      "e": 18.5,
+      "t": "And the thing that finally comes for you, twenty-eight years later?",
+      "cues": [
+        "FACE: Leon tired",
+        "PAUSE 0.8"
+      ]
+    },
+    {
+      "i": 8,
+      "s": 18.5,
+      "e": 19.94,
+      "t": "Your first day.",
+      "cues": [
+        "KEY: YOUR FIRST DAY",
+        "FACE: Leon shocked!",
+        "ASIDE: torn calendar page stuck on day one",
+        "TR: dip",
+        "AGE: 0"
+      ]
+    },
+    {
+      "i": 9,
+      "s": 19.94,
+      "e": 20.93,
+      "t": "But right now?",
+      "cues": []
+    },
+    {
+      "i": 10,
+      "s": 20.93,
+      "e": 21.97,
+      "t": "You're a baby.",
+      "cues": [
+        "KEY: YOU'RE A BABY",
+        "FACE: Leon happy"
+      ]
+    },
+    {
+      "i": 11,
+      "s": 21.97,
+      "e": 22.96,
+      "t": "No badge.",
+      "cues": []
+    },
+    {
+      "i": 12,
+      "s": 22.96,
+      "e": 24.22,
+      "t": "No leather jacket.",
+      "cues": []
+    },
+    {
+      "i": 13,
+      "s": 24.22,
+      "e": 25.42,
+      "t": "Not even the hair.",
+      "cues": [
+        "KEY: NOT EVEN THE HAIR (yet)",
+        "ASIDE: baby with a tiny curtain fringe"
+      ]
+    },
+    {
+      "i": 14,
+      "s": 25.42,
+      "e": 26.51,
+      "t": "Honest moment.",
+      "cues": []
+    },
+    {
+      "i": 15,
+      "s": 26.51,
+      "e": 29.68,
+      "t": "Canon never shows where you're born, or who raises you.",
+      "cues": [
+        "STAMP: FILE NOT FOUND",
+        "FACE: Leon skeptical"
+      ]
+    },
+    {
+      "i": 16,
+      "s": 29.68,
+      "e": 31.97,
+      "t": "Your childhood file is a blank page.",
+      "cues": []
+    },
+    {
+      "i": 17,
+      "s": 31.97,
+      "e": 34.4,
+      "t": "Even the government gave up on it.",
+      "cues": [
+        "KEY: BLANK PAGE (even the government gave up)",
+        "TIMELAPSE: age 0 → 21 / 1977 → 1998"
+      ]
+    },
+    {
+      "i": 18,
+      "s": 34.4,
+      "e": 35.6,
+      "t": "So, years pass.",
+      "cues": [
+        "KEY: YEARS PASS"
+      ]
+    },
+    {
+      "i": 19,
+      "s": 35.6,
+      "e": 37.2,
+      "t": "The fringe grows.",
+      "cues": []
+    },
+    {
+      "i": 20,
+      "s": 37.2,
+      "e": 38.75,
+      "t": "It never stops growing.",
+      "cues": [
+        "KEY: THE FRINGE GROWS (forever)",
+        "FACE: Leon calm"
+      ]
+    },
+    {
+      "i": 21,
+      "s": 38.75,
+      "e": 42.13,
+      "t": "Normally, cadets run laps, fail exams and survive on vending machine coffee.",
+      "cues": [
+        "KEY: LAPS. EXAMS. COFFEE.",
+        "FACE: Leon tired"
+      ]
+    },
+    {
+      "i": 22,
+      "s": 42.13,
+      "e": 43.93,
+      "t": "You pass police academy.",
+      "cues": []
+    },
+    {
+      "i": 23,
+      "s": 43.93,
+      "e": 44.17,
+      "t": "Clean record.",
+      "cues": []
+    },
+    {
+      "i": 24,
+      "s": 44.17,
+      "e": 45.81,
+      "t": "Good aim.",
+      "cues": []
+    },
+    {
+      "i": 25,
+      "s": 45.81,
+      "e": 45.3,
+      "t": "Great hair.",
+      "cues": [
+        "LABEL: Leon S. Kennedy / rookie cop, age twenty-one",
+        "FACE: Leon smug"
+      ]
+    },
+    {
+      "i": 26,
+      "s": 45.3,
+      "e": 49.74,
+      "t": "Fun fact: you're named after the movie Léon: The Professional.",
+      "cues": [
+        "KEY: NAMED AFTER A MOVIE",
+        "ASIDE: tiny potted plant on a windowsill"
+      ]
+    },
+    {
+      "i": 27,
+      "s": 49.74,
+      "e": 54.94,
+      "t": "And in an early draft of your first game, you were a veteran cop.",
+      "cues": []
+    },
+    {
+      "i": 28,
+      "s": 54.94,
+      "e": 56.16,
+      "t": "Somebody rewrote you as a rookie.",
+      "cues": [
+        "KEY: VETERAN → ROOKIE (demoted before birth)",
+        "FACE: Leon skeptical",
+        "PAUSE 0.4"
+      ]
+    },
+    {
+      "i": 29,
+      "s": 56.16,
+      "e": 57.98,
+      "t": "Thanks for that.",
+      "cues": []
+    },
+    {
+      "i": 30,
+      "s": 57.98,
+      "e": 58.92,
+      "t": "Then your first posting arrives.",
+      "cues": [
+        "FACE: Leon happy"
+      ]
+    },
+    {
+      "i": 31,
+      "s": 58.92,
+      "e": 62.89,
+      "t": "A quiet little town called Raccoon City.",
+      "cues": [
+        "MAP-PIN: Raccoon City / first posting",
+        "INV+: badge",
+        "KEY: A QUIET LITTLE TOWN (sure)"
+      ]
+    },
+    {
+      "i": 32,
+      "s": 62.89,
+      "e": 64.11,
+      "t": "Remember this part.",
+      "cues": []
+    },
+    {
+      "i": 33,
+      "s": 64.11,
+      "e": 66.13,
+      "t": "Your first shift starts tomorrow.",
+      "cues": [
+        "KEY: FIRST SHIFT: TOMORROW",
+        "FACE: Leon calm",
+        "PAUSE 0.6"
+      ]
+    },
+    {
+      "i": 34,
+      "s": 66.13,
+      "e": 67.41,
+      "t": "You are going to be late.",
+      "cues": [
+        "KEY: YOU WILL BE LATE",
+        "FACE: Leon tired"
+      ]
+    }
+  ]
+}

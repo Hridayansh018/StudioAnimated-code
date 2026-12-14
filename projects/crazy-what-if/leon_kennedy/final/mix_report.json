@@ -1,0 +1,300 @@
+{
+  "plan": {
+    "duration_s": 634.0,
+    "vo": {
+      "file": "D:\\StudioAnimated-code\\projects\\crazy-what-if\\leon_kennedy\\audio\\vo.mp3",
+      "offset_s": 0.0,
+      "trim_db": 0.0
+    },
+    "music": {
+      "file": "D:\\StudioAnimated-code\\series\\crazy-what-if\\music\\cwi_sample18_brass_war_requiem.wav",
+      "trim_db": -6.5,
+      "duck_db": -8.5,
+      "swell_windows": [
+        [
+          67.41,
+          69.48
+        ],
+        [
+          131.22,
+          133.27
+        ],
+        [
+          191.54,
+          193.62
+        ],
+        [
+          219.71,
+          220.85
+        ],
+        [
+          245.29,
+          247.26
+        ],
+        [
+          298.76,
+          300.69
+        ],
+        [
+          369.32,
+          371.31
+        ],
+        [
+          434.78,
+          436.8
+        ],
+        [
+          490.48,
+          492.5
+        ],
+        [
+          516.16,
+          517.35
+        ],
+        [
+          555.73,
+          557.95
+        ]
+      ]
+    },
+    "sfx": [
+      {
+        "id": "sh002_whip",
+        "t": 13.56,
+        "frame": 407,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh013_whip",
+        "t": 69.02,
+        "frame": 2071,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh013_whoosh_short",
+        "t": 69.32,
+        "frame": 2080,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh019_fire_burst",
+        "t": 111.67,
+        "frame": 3350,
+        "file": "fire_burst.mp3",
+        "gain_db": -9.5
+      },
+      {
+        "id": "sh023_whip",
+        "t": 132.81,
+        "frame": 3984,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh023_whoosh_short",
+        "t": 133.01,
+        "frame": 3990,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh028_heavy_impact",
+        "t": 159.65,
+        "frame": 4790,
+        "file": "heavy_impact.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh028_heavy_impact",
+        "t": 161.05,
+        "frame": 4832,
+        "file": "heavy_impact.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh028_heavy_impact",
+        "t": 162.45,
+        "frame": 4874,
+        "file": "heavy_impact.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh031_heavy_impact",
+        "t": 181.26,
+        "frame": 5438,
+        "file": "heavy_impact.mp3",
+        "gain_db": -10.5
+      },
+      {
+        "id": "sh034_wind_howl",
+        "t": 206.68,
+        "frame": 6200,
+        "file": "wind_howl.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh036_heavy_impact",
+        "t": 216.18,
+        "frame": 6485,
+        "file": "heavy_impact.mp3",
+        "gain_db": -11.5
+      },
+      {
+        "id": "sh041_whip",
+        "t": 246.82,
+        "frame": 7405,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh041_whoosh_short",
+        "t": 247.02,
+        "frame": 7411,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh044_heavy_impact",
+        "t": 263.23,
+        "frame": 7897,
+        "file": "heavy_impact.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh049_whip",
+        "t": 288.95,
+        "frame": 8668,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh049_whoosh_short",
+        "t": 289.15,
+        "frame": 8674,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh051_whip",
+        "t": 300.27,
+        "frame": 9008,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh051_whoosh_short",
+        "t": 300.47,
+        "frame": 9014,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh063_whip",
+        "t": 370.86,
+        "frame": 11126,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh063_whoosh_short",
+        "t": 371.06,
+        "frame": 11132,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh067_hit",
+        "t": 396.01,
+        "frame": 11880,
+        "file": "sword_clash.mp3",
+        "gain_db": -11.5
+      },
+      {
+        "id": "sh067_hit",
+        "t": 397.68,
+        "frame": 11930,
+        "file": "sword_clash.mp3",
+        "gain_db": -11.5
+      },
+      {
+        "id": "sh069_metal_sear",
+        "t": 409.15,
+        "frame": 12274,
+        "file": "metal_sear.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh071_fire_burst",
+        "t": 421.77,
+        "frame": 12653,
+        "file": "fire_burst.mp3",
+        "gain_db": -8.5
+      },
+      {
+        "id": "sh080_whip",
+        "t": 473.28,
+        "frame": 14198,
+        "file": "whoosh_short.mp3",
+        "gain_db": -15.5
+      },
+      {
+        "id": "sh080_whoosh_short",
+        "t": 473.48,
+        "frame": 14204,
+        "file": "whoosh_short.mp3",
+        "gain_db": -13.5
+      },
+      {
+        "id": "sh087_heavy_impact",
+        "t": 515.45,
+        "frame": 15464,
+        "file": "heavy_impact.mp3",
+        "gain_db": -11.5
+      },
+      {
+        "id": "sh094_glass_shatter",
+        "t": 557.71,
+        "frame": 16731,
+        "file": "glass_shatter.mp3",
+        "gain_db": -9.5
+      },
+      {
+        "id": "sh100_stone_smash",
+        "t": 596.16,
+        "frame": 17885,
+        "file": "stone_smash.mp3",
+        "gain_db": -10.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.0
+    }
+  },
+  "premix": {
+    "lufs": -15.34,
+    "true_peak_db": 0.14,
+    "lra": 2.7,
+    "thresh": -25.63,
+    "offset": -0.17
+  },
+  "master": {
+    "lufs": -14.0,
+    "true_peak_db": -1.48,
+    "lra": 2.6,
+    "thresh": -24.28,
+    "offset": -0.16
+  },
+  "errors": [],
+  "muxed": {
+    "file": "D:\\StudioAnimated-code\\projects\\crazy-what-if\\leon_kennedy\\final\\leon_kennedy_final.mp4",
+    "lufs": -14.02,
+    "true_peak_db": -1.38,
+    "lra": 2.6,
+    "thresh": -24.3,
+    "offset": -0.16
+  }
+}

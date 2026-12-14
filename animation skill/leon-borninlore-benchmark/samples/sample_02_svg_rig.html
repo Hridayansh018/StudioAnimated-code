@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sample 02 — SVG Character Animation + Character Rigging (Borninlore Leon)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; width: 1280px; height: 720px; overflow: hidden; }
+  svg { display: block; width: 1280px; height: 720px; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#518dcf"/>
+      <stop offset="46%" stop-color="#63a2e2"/>
+      <stop offset="100%" stop-color="#80b2e8"/>
+    </linearGradient>
+    <radialGradient id="skyVig" cx="50%" cy="55%" r="65%">
+      <stop offset="65%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#182534" stop-opacity="0.48"/>
+    </radialGradient>
+    <linearGradient id="turfGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84994f"/>
+      <stop offset="100%" stop-color="#72853e"/>
+    </linearGradient>
+    <linearGradient id="slateGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#47545c"/>
+      <stop offset="100%" stop-color="#374046"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e7854"/>
+      <stop offset="60%" stop-color="#896645"/>
+      <stop offset="100%" stop-color="#6b4d32"/>
+    </linearGradient>
+    <linearGradient id="navySleeve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e3d59"/>
+      <stop offset="65%" stop-color="#243043"/>
+      <stop offset="100%" stop-color="#192130"/>
+    </linearGradient>
+    <linearGradient id="wrapGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0dcd4"/>
+      <stop offset="68%" stop-color="#d7d3cb"/>
+      <stop offset="100%" stop-color="#b8b4ac"/>
+    </linearGradient>
+  </defs>
+
+  <!-- SKY & VIGNETTE -->
+  <rect x="0" y="0" width="1280" height="270" fill="url(#skyGrad)"/>
+  <rect x="0" y="0" width="1280" height="270" fill="url(#skyVig)"/>
+
+  <!-- 3 STYLIZED CLOUDS -->
+  <g id="clouds">
+    <path d="M580,132 C595,115 620,108 644,106 C658,92 695,91 716,108 C742,113 760,124 758,136 C730,147 625,147 580,132 Z" fill="#f4f7f9"/>
+    <path d="M594,136 Q675,134 745,136 Q715,147 625,147 Z" fill="#d9e6f3"/>
+    <path d="M270,152 C292,122 332,110 368,125 C395,137 408,154 404,166 C376,178 302,179 270,152 Z" fill="#f4f7f9"/>
+    <path d="M888,178 C918,146 970,136 1018,146 C1050,154 1076,170 1072,188 C1038,200 924,200 888,178 Z" fill="#f4f7f9"/>
+    <path d="M904,185 Q985,183 1062,185 Q1030,198 924,198 Z" fill="#d9e6f3"/>
+  </g>
+
+  <!-- TREELINE, FLAGPOLE, DIRT BERM & TURF -->
+  <path d="M0,326 L0,232 Q80,220 185,228 T360,234 T520,225 T765,222 T995,206 T1280,215 L1280,326 Z" fill="#3e5c2f"/>
+  <line x1="788" y1="226" x2="788" y2="182" stroke="#2d4322" stroke-width="2.4"/>
+  <polygon points="788,182 818,188 788,196" fill="#9c3026"/>
+  <polygon points="0,252 992,252 1028,324 0,324" fill="#99744b"/>
+  <polygon points="0,252 992,252 996,261 0,261" fill="#82613c"/>
+  <rect x="0" y="324" width="1280" height="282" fill="url(#turfGrad)"/>
+
+  <!-- YARDAGE PERSPECTIVE LINES -->
+  <g stroke="#ced9b2" stroke-width="1.5" stroke-opacity="0.72">
+    <line x1="482" y1="324" x2="-180" y2="510"/>
+    <line x1="530" y1="324" x2="70" y2="510"/>
+    <line x1="569" y1="324" x2="270" y2="510"/>
+    <line x1="601" y1="324" x2="445" y2="510"/>
+    <line x1="635" y1="324" x2="635" y2="510"/>
+    <line x1="669" y1="324" x2="825" y2="510"/>
+    <line x1="702" y1="324" x2="1005" y2="510"/>
+    <line x1="739" y1="324" x2="1210" y2="510"/>
+    <line x1="340" y1="346" x2="1120" y2="346"/>
+    <line x1="340" y1="382" x2="1120" y2="382"/>
+    <line x1="340" y1="434" x2="1120" y2="434"/>
+  </g>
+
+  <!-- 6 DISTANT SMALL SILHOUETTE TARGETS -->
+  <g id="far-targets">
+    <g transform="translate(458,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+    <g transform="translate(524,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+    <g transform="translate(590,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+    <g transform="translate(726,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+    <g transform="translate(792,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+    <g transform="translate(858,297)"><line x1="-7" y1="17" x2="-7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><line x1="7" y1="17" x2="7" y2="47" stroke="#3a2e22" stroke-width="1.6"/><rect x="-10" y="0" width="20" height="24" fill="#f4eee2"/><circle cx="0" cy="5" r="2.6" fill="#242322"/><polygon points="-4,9 4,9 6,24 -6,24" fill="#242322"/></g>
+  </g>
+
+  <!-- HANGING FOREGROUND TARGET -->
+  <g id="main-target">
+    <line x1="600" y1="0" x2="680" y2="191" stroke="#1f2329" stroke-width="2.2"/>
+    <line x1="630" y1="58" x2="630" y2="191" stroke="#1f2329" stroke-width="2.2"/>
+    <rect x="549" y="191" width="163" height="239" fill="#f5efe3" stroke="#686054" stroke-width="1.4"/>
+    <ellipse cx="630" cy="237" rx="21" ry="26" fill="#262524"/>
+    <path d="M564,430 L565,336 C569,302 588,274 614,272 L646,272 C672,274 691,302 695,336 L696,430 Z" fill="#262524"/>
+    <circle cx="630" cy="340" r="48" fill="none" stroke="#e4dfd4" stroke-width="1.4"/>
+    <circle cx="630" cy="340" r="36" fill="none" stroke="#e4dfd4" stroke-width="1.4"/>
+    <circle cx="630" cy="340" r="24" fill="none" stroke="#e4dfd4" stroke-width="1.4"/>
+    <circle cx="630" cy="340" r="12" fill="none" stroke="#e4dfd4" stroke-width="1.4"/>
+    <circle cx="626" cy="336" r="1.8" fill="#f2eee6"/><circle cx="632" cy="342" r="1.8" fill="#f2eee6"/>
+    <circle cx="629" cy="345" r="1.8" fill="#f2eee6"/><circle cx="635" cy="337" r="1.8" fill="#f2eee6"/>
+    <circle cx="624" cy="342" r="1.8" fill="#f2eee6"/><circle cx="631" cy="334" r="1.8" fill="#f2eee6"/>
+  </g>
+
+  <!-- SHOOTING STALL WALLS & BEAMS & SIGNS -->
+  <polygon points="66,44 325,146 325,502 66,502" fill="#b8b2a2" stroke="#18191c" stroke-width="2"/>
+  <polygon points="66,44 325,146 325,152 66,50" fill="#8b8578"/>
+  <rect x="62" y="0" width="6" height="502" fill="#4d4d4a" stroke="#18191c" stroke-width="1.4"/>
+  <rect x="325" y="0" width="27" height="502" fill="#4d4d4a" stroke="#18191c" stroke-width="1.8"/>
+  <circle cx="1158" cy="124" r="24" fill="#f2ebd4" opacity="0.72"/>
+  <rect x="1110" y="0" width="26" height="502" fill="#4d4d4a" stroke="#18191c" stroke-width="1.8"/>
+  <polygon points="1136,150 1280,78 1280,502 1136,502" fill="#777063" stroke="#18191c" stroke-width="2"/>
+
+  <g id="sign-4">
+    <rect x="288" y="196" width="65" height="72" rx="6" fill="#ebbd28"/>
+    <text x="303" y="252" font-family="Arial Black, Impact, sans-serif" font-size="48" font-weight="900" fill="#181a1f">4</text>
+  </g>
+  <g id="sign-5">
+    <rect x="1110" y="196" width="64" height="72" rx="6" fill="#ebbd28"/>
+    <text x="1127" y="252" font-family="Arial Black, Impact, sans-serif" font-size="48" font-weight="900" fill="#181a1f">5</text>
+  </g>
+
+  <!-- HIGH MARKS STAMP -->
+  <g transform="translate(882, 187) rotate(-7.2)">
+    <rect x="-162" y="-29" width="325" height="58" rx="9" fill="none" stroke="#d43a2c" stroke-width="5"/>
+    <rect x="-155" y="-22" width="311" height="44" rx="6" fill="none" stroke="#d43a2c" stroke-width="2"/>
+    <rect x="-106" y="-31" width="48" height="15" fill="#d43a2c" opacity="0.88"/>
+    <text x="0" y="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" letter-spacing="2" fill="#d43a2c">HIGH MARKS</text>
+  </g>
+
+  <!-- BENCH & UNDER-BENCH SLATE -->
+  <rect x="0" y="598" width="1280" height="122" fill="url(#slateGrad)"/>
+  <rect x="0" y="496" width="1280" height="40" fill="#aa8555"/>
+  <rect x="0" y="536" width="1280" height="34" fill="#7a5b36"/>
+
+  <!-- SHELL CASINGS -->
+  <g fill="#e0ac43" stroke="#8c6117" stroke-width="1">
+    <rect x="411" y="528" width="18" height="6" rx="1.5" transform="rotate(-14 420 531)"/>
+    <rect x="455" y="524" width="18" height="6" rx="1.5" transform="rotate(-10 464 527)"/>
+    <rect x="469" y="516" width="18" height="6" rx="1.5" transform="rotate(17 478 519)"/>
+    <rect x="577" y="518" width="18" height="6" rx="1.5" transform="rotate(26 586 521)"/>
+    <rect x="590" y="525" width="18" height="6" rx="1.5" transform="rotate(11 599 528)"/>
+  </g>
+
+  <!-- EAR PROTECTION HEADSET (behind arm) -->
+  <g id="earmuffs">
+    <path d="M962,500 A50,52 0 0 1 1062,500" fill="none" stroke="#24272d" stroke-width="11" stroke-linecap="round"/>
+    <path d="M962,500 A50,52 0 0 1 1062,500" fill="none" stroke="#141619" stroke-width="1.6"/>
+    <ellipse cx="978" cy="503" rx="16" ry="20" fill="#e8a820" stroke="#181a1f" stroke-width="1.8"/>
+    <ellipse cx="1046" cy="503" rx="16" ry="20" fill="#e8a820" stroke="#181a1f" stroke-width="1.8"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- HIERARCHICAL RIGGED LEON S. KENNEDY (character-rigging + GSAP svgOrigin) -->
+  <!-- ====================================================================== -->
+  <g id="leonRoot">
+    <g id="torsoRoot">
+      <!-- NECK -->
+      <g id="neckJoint">
+        <path d="M1222,434 L1264,434 L1270,502 L1214,502 Z" fill="#d7b191" stroke="#1c1714" stroke-width="1.8"/>
+        <path d="M1224,442 L1258,442 L1246,476 L1231,476 Z" fill="#b38262" opacity="0.88"/>
+        <path d="M1220,472 Q1242,486 1265,472 L1268,496 L1218,496 Z" fill="#1e2128" stroke="#141619" stroke-width="1.3"/>
+      </g>
+
+      <!-- TORSO & NAVY R.P.D. SHIRT -->
+      <path d="M1122,476 L1280,468 L1280,720 L1120,720 Z" fill="#243043" stroke="#141619" stroke-width="1.8"/>
+
+      <!-- LEFT ARM HIERARCHICAL CHAIN: shoulderL -> elbowL -> wristL -->
+      <g id="shoulderL">
+        <!-- Upper Sleeve -->
+        <path d="M1148,488 L998,512 L998,558 L1146,558 Z" fill="url(#navySleeve)" stroke="#141619" stroke-width="1.8"/>
+        <!-- Hexagonal R.P.D. Gold Sleeve Patch -->
+        <polygon points="1072,514 1089,524 1089,545 1072,555 1055,545 1055,524" fill="#e5b624" stroke="#15181d" stroke-width="1.5"/>
+        <polygon points="1072,519 1084,526 1084,543 1072,550 1060,543 1060,526" fill="#1e2a40"/>
+        <circle cx="1072" cy="534.5" r="4.5" fill="#e5b624"/>
+
+        <g id="elbowL">
+          <!-- Forearm Compression Wrap & Ribbed Cuff -->
+          <polygon points="986,514 792,513 792,559 986,558" fill="url(#wrapGrad)" stroke="#1a1c20" stroke-width="1.8"/>
+          <line x1="856" y1="515" x2="848" y2="557" stroke="#9b978e" stroke-width="1.3"/>
+          <line x1="894" y1="522" x2="886" y2="557" stroke="#9b978e" stroke-width="1.3"/>
+          <rect x="770" y="511" width="22" height="50" fill="#e2dfd8" stroke="#1a1c20" stroke-width="1.8"/>
+          <line x1="775" y1="514" x2="775" y2="558" stroke="#aba79f" stroke-width="1.1"/>
+          <line x1="780" y1="514" x2="780" y2="558" stroke="#aba79f" stroke-width="1.1"/>
+          <line x1="785" y1="514" x2="785" y2="558" stroke="#aba79f" stroke-width="1.1"/>
+
+          <!-- Armored Elbow Pad -->
+          <ellipse cx="996" cy="536" rx="31" ry="22" fill="#21242b" stroke="#121417" stroke-width="1.8"/>
+          <path d="M972,530 A26,17 0 0 1 1020,530" fill="none" stroke="#3f4654" stroke-width="3.2" stroke-linecap="round"/>
+
+          <g id="wristL">
+            <!-- Matilda Sidearm -->
+            <rect x="700" y="558" width="40" height="19" fill="#1f2228" stroke="#111214" stroke-width="1.5"/>
+            <polygon points="620,504 734,504 734,524 664,520 620,514" fill="#2b2c30" stroke="#111214" stroke-width="1.6"/>
+            <polyline points="658,516 662,534 692,534 696,518" fill="none" stroke="#24262b" stroke-width="3"/>
+            <line x1="676" y1="519" x2="674" y2="528" stroke="#e0ac43" stroke-width="2.2"/>
+            <rect x="612" y="486" width="122" height="21" fill="#3a3d42" stroke="#111214" stroke-width="1.6"/>
+            <rect x="615" y="488" width="115" height="6" fill="#555961"/>
+            <rect x="616" y="480" width="7" height="6" fill="#25272b"/>
+            <rect x="717" y="480" width="11" height="6" fill="#25272b"/>
+            <g stroke="#18191c" stroke-width="1.1">
+              <line x1="712" y1="491" x2="712" y2="504"/><line x1="716" y1="491" x2="716" y2="504"/>
+              <line x1="720" y1="491" x2="720" y2="504"/><line x1="724" y1="491" x2="724" y2="504"/>
+            </g>
+            <!-- Shooting Glove -->
+            <polygon points="770,510 732,502 694,512 690,560 770,561" fill="#282a2f" stroke="#111214" stroke-width="1.8"/>
+            <polygon points="705,514 674,518 672,527 705,526" fill="#32343a" stroke="#111214" stroke-width="1.4"/>
+            <line x1="694" y1="531" x2="722" y2="531" stroke="#141518" stroke-width="1.3"/>
+            <line x1="694" y1="541" x2="722" y2="541" stroke="#141518" stroke-width="1.3"/>
+            <line x1="694" y1="551" x2="722" y2="551" stroke="#141518" stroke-width="1.3"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- R.P.D. VEST & COLLAR OVERLAY -->
+      <polygon points="1222,464 1186,474 1180,504 1224,496" fill="#30405e" stroke="#141619" stroke-width="1.6"/>
+      <polygon points="1262,462 1280,460 1280,498 1256,492" fill="#28354e" stroke="#141619" stroke-width="1.6"/>
+      <polygon points="1180,504 1280,496 1280,720 1142,720 1152,565" fill="#1f2228" stroke="#121417" stroke-width="1.8"/>
+      <polygon points="1188,492 1212,490 1214,540 1184,540" fill="#2c3038" stroke="#121417" stroke-width="1.6"/>
+      <polygon points="1262,488 1280,486 1280,536 1260,536" fill="#2c3038" stroke="#121417" stroke-width="1.6"/>
+      <rect x="1186" y="526" width="26" height="12" fill="#4c515b" stroke="#121417" stroke-width="1.2"/>
+      <!-- MOLLE Chest Pockets -->
+      <polygon points="1158,594 1222,594 1222,668 1154,668" fill="#272a31" stroke="#121417" stroke-width="1.5"/>
+      <rect x="1158" y="594" width="64" height="20" fill="#4f545e" stroke="#121417" stroke-width="1.5"/>
+      <rect x="1240" y="592" width="40" height="76" fill="#272a31" stroke="#121417" stroke-width="1.5"/>
+      <rect x="1240" y="592" width="40" height="20" fill="#4f545e" stroke="#121417" stroke-width="1.5"/>
+
+      <!-- HEAD JOINT -->
+      <g id="headJoint">
+        <path d="M1204,330 C1194,354 1192,374 1195,392 C1198,414 1205,436 1224,444 C1246,440 1266,422 1274,404 C1279,382 1276,348 1266,330 Z" fill="#d7b191" stroke="#1c1714" stroke-width="1.8"/>
+        <polygon points="1207,432 1224,443 1252,431 1272,407 1275,378 1262,396 1245,422 1220,432" fill="#bf9675" opacity="0.72"/>
+        <polygon points="1212,368 1218,398 1210,408 1220,408 1225,370" fill="#be9270" opacity="0.65"/>
+        <polyline points="1214,376 1208,401 1216,405" fill="none" stroke="#3b291e" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="1208" y1="421" x2="1227" y2="421" stroke="#4d3527" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="1212" y1="427" x2="1222" y2="427" stroke="#9a6f51" stroke-width="1.2"/>
+        <!-- Brows & Steel-Blue RE2R Eyes -->
+        <line x1="1195" y1="364" x2="1214" y2="367" stroke="#422d1e" stroke-width="2.1" stroke-linecap="round"/>
+        <line x1="1228" y1="366" x2="1247" y2="364" stroke="#422d1e" stroke-width="2.1" stroke-linecap="round"/>
+        <polygon points="1197,372 1205,370 1213,372 1205,374.5" fill="#e5dcd2" stroke="#1c1714" stroke-width="1.15"/>
+        <circle cx="1204" cy="372" r="2.3" fill="#4a749b"/>
+        <polyline points="1196,372 1205,370 1214,372" fill="none" stroke="#1c1714" stroke-width="2.0"/>
+        <polygon points="1229,372 1237,370 1246,372 1237,374.5" fill="#e5dcd2" stroke="#1c1714" stroke-width="1.15"/>
+        <circle cx="1236" cy="372" r="2.3" fill="#4a749b"/>
+        <polyline points="1228,372 1237,370 1247,372" fill="none" stroke="#1c1714" stroke-width="2.0"/>
+        <!-- Curtain Bangs & Hair (Borninlore skull silhouette + temple notch) -->
+        <path d="M1189,356 C1186,326 1197,304 1223,295 C1251,293 1276,307 1280,342 L1277,378 L1268,358 L1255,382 L1244,364 L1234,348 L1224,366 L1215,346 L1200,358 Z" fill="url(#hairGrad)" stroke="#261c14" stroke-width="1.7"/>
+        <path d="M1214,310 C1232,324 1248,348 1258,384 C1246,368 1230,342 1212,324 Z" fill="#9b7653" stroke="#261c14" stroke-width="1.4"/>
+        <path d="M1204,312 Q1214,336 1222,360 M1222,304 Q1240,334 1252,372 M1236,304 Q1258,332 1270,362 M1248,310 Q1270,334 1278,356" fill="none" stroke="#593f29" stroke-width="1.15" opacity="0.82"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+// Rig definition loaded directly matching character-rigging/SKILL.md + svg-character-animation/SKILL.md
+const RIG = {
+  joints: {
+    torsoRoot: { svgOrigin: "1220 620" },
+    headJoint: { svgOrigin: "1238 435" },
+    shoulderL: { svgOrigin: "1166 520" },
+    elbowL:    { svgOrigin: "996 536" },
+    wristL:    { svgOrigin: "775 536" }
+  }
+};
+const tl = gsap.timeline({ paused: true });
+tl.to("#shoulderL", { rotation: -1.5, duration: 0.4, svgOrigin: RIG.joints.shoulderL.svgOrigin }, 0)
+  .to("#elbowL",    { rotation: 1.5,  duration: 0.4, svgOrigin: RIG.joints.elbowL.svgOrigin }, 0)
+  .to("#headJoint", { rotation: -0.6, duration: 0.4, svgOrigin: RIG.joints.headJoint.svgOrigin }, 0);
+window.__SEEK_PROGRESS = (p) => tl.progress(p);
+tl.progress(0);
+</script>
+</body>
+</html>
