@@ -10,9 +10,12 @@
 >      - **Exact Height & Build (`heightScale`):** Towering armored figure (`1.28x`), muscular hero (`1.06x`), lean agile assassin (`0.96x`), child (`0.68x`) — rendered at true relative scale when standing together.
 >      - **Exact Iconic Headgear, Mask, Outfit & Gear:** E.g., CJ's tank-top/denim & fade, John Marston's weathered hat/vest & cheek scars, Ghost's skull balaclava & tactical headset, Master Chief's Mjolnir armor & amber visor, Ezio's white/crimson hooded robes & hidden blade.
 
+## Canon Likeness Rule (hard gate)
+Follow `docs/CANON_LIKENESS.md` (L1–L7). Each character entry needs `Source`, `Era / version`, `Likeness checklist` (at least 5 `;`-separated traits), `References` (files in `projects/<series>/<ep>/refs/`, never read by the build), `Marks` with LEFT/RIGHT or `none`, and `Never`. `gate.py cast` checks these. It also fails on any raster image under `template/src/episodes/<ep>/`, because characters are drawn in code. At sheets approval, tick every likeness trait on the character sheet against the references and run the silhouette test.
+
 ## `cast_bible.md` Format (One Entry Per Character + Per Location)
 For each character in `projects/<series>/<episode>/cast_bible.md`:
-- `id`, `name`, `heightScale` (number, `1.0` = standard adult), `build`, `skinPalette` (`light`, `base`, `shadow`), `faceAndEyes`, `hairOrHeadgear`, `scarsOrMarks`, `outfitByChapter`, `signatureProps`.
+- `## <NAME>` section with a `| Field | Value |` table: `Source`, `Era / version`, `Likeness checklist`, `References`, `id`, `heightScale` (number, `1.0` = standard adult), `build`, `skinPalette` (`light`, `base`, `shadow`), `faceAndEyes`, `hairOrHeadgear`, `Marks (side matters)`, `outfitByChapter`, `signatureProps`, `Never`.
 For each environment:
 - `setId`, `timeOfDay`, `moodPalette`, `zPlanes` (Sky, Distant Horizon, Midground, Foreground).
 

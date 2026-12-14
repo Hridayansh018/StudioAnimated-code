@@ -19,7 +19,7 @@ Needs node (and Playwright), ffmpeg and Blender 4.2+ (5.x tested). Set `BLENDER`
 | Path | What |
 |---|---|
 | `episode.json` | title, fps, shots (`id`, `dur`, `in`), audio mix path |
-| `cast/CAST_BIBLE.md` | canon for every character (fill it first; C1, C2) |
+| `cast/CAST_BIBLE.md` | canon for every character: `Source`, era, likeness checklist, references (fill it first; C1, C2) |
 | `rig/06_face.js` | face kit: 3D-projected head, house face style, `EXPR`, `faceTrack`, `blinkTrack`, `dartTrack`, `talkTrack` |
 | `rig/07_body.js` | full-body rig (three-quarter view), keyed walk cycle, `body()`, side-safe mirroring |
 | `rig/08_cast.js` | one object per character: `pal`, `hairBack`, `hairFront`, `torso` |
@@ -43,5 +43,5 @@ Needs node (and Playwright), ffmpeg and Blender 4.2+ (5.x tested). Set `BLENDER`
 ## Rules that are easy to break
 - **Never** use a sine wave on limbs (A6), slide feet (A9) or pop a shape on a turn (C9).
 - **Never** mirror a head or let a scar or patch change sides (C7).
-- **Never** copy an outside character design, logo or another channel's art (C2, L9). Learn the style; draw our own designs.
+- **Canon characters look exactly like canon, drawn by our code** (C2, `docs/CANON_LIKENESS.md`): a locked era, at least 5 likeness traits ticked on the G1 sheets, references only in `cast/refs/`, no raster images in `rig/` or `blender/`, and no franchise logos on screen or in thumbnails (L9). Original characters must not resemble a franchise character.
 - **After any change** to the rig, palette or bible, run `make.py cast` and get approval again. After any shot change, run `stills` again.

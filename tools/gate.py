@@ -97,6 +97,56 @@ def sections_of(text: str) -> list[tuple[str, str]]:
     return [(m.group(1), m.group(0)) for m in re.finditer(r"^## (\d+)\.\s+.*?(?=^## \d+\.|\Z)", text, re.M | re.S)]
 
 
+IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".psd")
+
+
+def likeness_problems(ctx: "Ctx", bible: str) -> tuple[list[str], list[str]]:
+    """Canon Likeness Rule (docs/CANON_LIKENESS.md) for a Remotion cast_bible.md: '## NAME' sections with
+    | Field | Value | tables. Same checks as blender25d tools/make.py check."""
+    entries, cur = {}, None
+    for line in bible.split("## Environment Sets")[0].splitlines():
+        if line.startswith("## "):
+            cur = entries.setdefault(line[3:].strip(), {})
+        elif cur is not None and line.startswith("|") and not line.startswith(("| Field", "|---")):
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+            if len(cells) >= 2:
+                cur[cells[0].lower()] = cells[1]
+    row = lambda e, k: next((v for kk, v in e.items() if kk.startswith(k)), "")  # noqa: E731
+    probs, canon = [], []
+    entries = {k: v for k, v in entries.items() if v}
+    if not entries:
+        probs.append("cast_bible.md has no '## NAME' character tables (docs/CANON_LIKENESS.md format)")
+    for name, e in entries.items():
+        if "TODO" in " ".join(e.values()):
+            probs.append(f"{name}: TODO fields left in cast_bible.md")
+        src = row(e, "source").strip("` ")
+        if src.lower() == "original":
+            continue
+        if not re.match(r"canon:\s*\S.*\(\D*\d{4}\D*\)", src, re.I):
+            probs.append(f'{name}: Source must be "original" or "canon: <franchise> (<title + year>)"')
+            continue
+        canon.append(name)
+        era = row(e, "era")
+        if not era or era.lower().startswith("n/a"):
+            probs.append(f"{name}: canon entry needs one locked Era / version (L2)")
+        traits = [t for t in row(e, "likeness").split(";") if len(t.strip().split()) >= 2]
+        if len(traits) < 5:
+            probs.append(f"{name}: Likeness checklist has {len(traits)} concrete trait(s); need >= 5, separated by ; (L3)")
+        if not row(e, "references") or row(e, "references").lower().startswith("n/a"):
+            probs.append(f"{name}: canon entry needs a References row (files in refs/) (L5)")
+        if not re.search(r"\b(left|right|none)\b", row(e, "marks"), re.I):
+            probs.append(f'{name}: Marks row must state LEFT/RIGHT for every mark, or "none" (L4)')
+        if not row(e, "never"):
+            probs.append(f"{name}: Never row is empty (L4)")
+    if canon and not any(f.suffix.lower() in IMG_EXT for f in (ctx.dir / "refs").glob("*")):
+        probs.append(f"canon character(s) {', '.join(canon)} but no reference images in {ctx.dir / 'refs'} (L5)")
+    ep_src = TEMPLATE / "src" / "episodes" / (ctx.cfg.get("episode") or ctx.dir.name)
+    for f in ep_src.rglob("*"):
+        if f.suffix.lower() in IMG_EXT:
+            probs.append(f"raster image {f.relative_to(ROOT)} in the episode code: characters are drawn in code; references go in refs/ (L5)")
+    return probs, canon
+
+
 def approvals(ctx: Ctx) -> dict:
     p = ctx.gates / "approvals.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -259,6 +309,10 @@ def run_stage(ctx: Ctx, stage: str):
         cb = ctx.dir / "cast_bible.md"
         if not cb.exists() or "heightScale" not in cb.read_text(encoding="utf-8"):
             errors.append("cast_bible.md must define characters with heightScale and canonical traits")
+        else:
+            probs, canon = likeness_problems(ctx, cb.read_text(encoding="utf-8"))
+            errors += probs
+            details["canon_characters"] = canon
 
     elif stage == "shots":
         plans = sorted((ctx.dir / "plan").glob("s*.md"))

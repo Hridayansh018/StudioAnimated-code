@@ -23,4 +23,4 @@ Lit windows show rooms (back wall, shelves, goods), never flat colour blocks.
 
 **L8 — Grade.** In `make.py comp`, apply a soft glow on the brights, a vignette (PI/4.5) and fine grain. Captions and the Loreline mark go on top, ungraded.
 
-**L9 — Text in the world.** Signs, labels and posters use our own names and words, never real brands, and never another channel's mark.
+**L9 — Text in the world.** Signs, labels and posters use our own names and words, never real brands, and never another channel's mark. Canon costume emblems follow `docs/CANON_LIKENESS.md` L7: simplified shapes with no lettering, and never a franchise or studio logo.

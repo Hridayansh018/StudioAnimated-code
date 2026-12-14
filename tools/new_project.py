@@ -31,17 +31,32 @@ SERIES_BIBLE = """# Series Bible: {series}
 CAST_BIBLE = """# Cast Bible & Location Sets: {title}
 
 > Follow `visuals.md` for limb rigging, 6-layer eyes, and 3-value cel+gradient shading.
-> **MANDATORY:** Draw every character to match their EXACT canonical look, face, scars, mask/helmet, outfit, and relative `heightScale` in the story.
+> **Canon Likeness Rule (`docs/CANON_LIKENESS.md`):** every character declares `Source`. A canon character locks one era, lists at least 5 likeness traits
+> (ticked on the character sheet before approval), keeps references in `refs/` only, and is drawn 100% in code (no tracing, no official art, no logos).
+> `python -I tools/gate.py cast <ep>` checks every field below. Copy the table once per character.
 
-## Characters
-| ID | Canonical Name | heightScale | Build | Face / Hair / Scars / Mask | Signature Outfit & Props |
-|---|---|---|---|---|---|
-| `char_1` | <Name> | `1.00` | athletic | <Exact face, jaw, eyes, hair/facial hair, exact scar side or mask> | <Exact iconic clothes + weapon/item> |
+## <CHARACTER NAME (era)>
+
+| Field | Value |
+|---|---|
+| Source | TODO original \\| canon: <franchise> (<title + year>) |
+| Era / version | TODO one era only (canon) or n/a (original) |
+| Likeness checklist (>=5, `;`-separated) | TODO signature traits a fan names first; with sides and hex |
+| References (refs/ only) | TODO refs/<file> + what it shows, or n/a (original) |
+| id | `char_1` |
+| heightScale | `1.00` |
+| Build | TODO |
+| Face / eyes (FaceStyle: eye, brow, lip hex) | TODO |
+| Hair / headgear / mask | TODO |
+| Marks (side matters) | TODO scars/tattoos with the character's LEFT/RIGHT, or none |
+| Outfit by chapter | TODO every garment with hex |
+| Signature props | TODO with hand/side |
+| Never | TODO off-canon mistakes to block |
 
 ## Environment Sets (4 Z-Planes)
-| Set ID | Location & Time | Sky / Horizon (`0.25x`) | Midground (`0.65x`) | Foreground (`1.25x`) & Rim Light |
-|---|---|---|---|---|
-| `set_1` | <Place, dusk/night/dawn> | <Sky gradient + distant ridges> | <Buildings/trees/water> | <Framing pillars/foliage + rim light color> |
+| Set ID | Location & Time | Sky / Horizon (`0.25x`) | Midground (`0.65x`) | Foreground (`1.25x`) & Rim Light | Light tone + key side |
+|---|---|---|---|---|---|
+| `set_1` | <Place, dusk/night/dawn> | <Sky gradient + distant ridges> | <Buildings/trees/water> | <Framing pillars/foliage + rim light color> | <ember/dusk/night/day/divine, L or R> |
 """
 
 PLAN_S01 = """# Section 01 Shot & VFX Plan
@@ -75,7 +90,7 @@ def main():
     vdir = ROOT / "projects" / args.series / args.episode
     if vdir.exists():
         sys.exit(f"Already exists: {vdir}")
-    for sub in ("gates", "plan", "audio/parts", "final"):
+    for sub in ("gates", "plan", "audio/parts", "final", "refs"):
         (vdir / sub).mkdir(parents=True, exist_ok=True)
 
     wpm = 185 if args.minutes <= 3 else 205

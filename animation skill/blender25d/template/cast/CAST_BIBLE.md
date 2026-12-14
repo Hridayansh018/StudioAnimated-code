@@ -1,8 +1,11 @@
 # Cast bible (canon for this project)
 
 This file is the single source of truth for how every character looks. Rigs (`rig/08_cast.js`), sheets and shots must match it exactly.
-Every character here is a Loreline design. When a story is inspired by an outside source, write our own design for the role
-(our face, hair, outfit, palette and emblems), never a copy of a studio's character design (rule C2).
+Every entry declares its `Source` (rule C2, `docs/CANON_LIKENESS.md`):
+- `original`: a Loreline design that must not resemble any franchise character.
+- `canon: <franchise> (<title + year>)`: must be recognisable at a glance as the look fans know. Lock one `Era / version`, list at least 5
+  `Likeness checklist` traits separated by `;` (each also written in its row below, with sides), and list your `References`
+  (files in `cast/refs/` only: never read by the build, never traced). Drawn 100% by `rig/*.js`.
 Fill every field; `python -I tools/make.py check` fails while any placeholder field is left.
 
 ---
@@ -11,6 +14,10 @@ Fill every field; `python -I tools/make.py check` fails while any placeholder fi
 
 | Field | Value |
 |---|---|
+| Source | original |
+| Era / version | n/a (original) |
+| Likeness checklist (≥5, `;`-separated) | n/a (original) |
+| References (cast/refs/ only) | n/a (original) |
 | Role / story function | Rookie deputy of a small mountain town; lead |
 | Age, build, height | 24; lean, athletic; **1.80 m** (heightScale 1.00 = reference height) |
 | Silhouette hook (readable at 30 px tall) | Textured black crop pushed up, turned-up jacket collar, flashlight |
@@ -35,6 +42,10 @@ Fill every field; `python -I tools/make.py check` fails while any placeholder fi
 
 | Field | Value |
 |---|---|
+| Source | TODO original | canon: <franchise> (<title + year>) |
+| Era / version | TODO one era only (canon) or n/a (original) |
+| Likeness checklist (≥5, `;`-separated) | TODO ≥5 signature traits; separated by ; |
+| References (cast/refs/ only) | TODO files in cast/refs/ + what each shows, or n/a (original) |
 | Role / story function | TODO |
 | Age, build, height | TODO (height in metres; heightScale relative to the lead) |
 | Silhouette hook | TODO |

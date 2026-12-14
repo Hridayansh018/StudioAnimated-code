@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Loreline 2.5D pipeline driver. Run from the project folder.
 
-  python -I tools/make.py check          tools found (node, ffmpeg, Blender), cast bible filled
+  python -I tools/make.py check          tools found (node, ffmpeg, Blender), cast bible filled + canon likeness rule (C2)
   python -I tools/make.py cast           cast sheets + glitch sweep of every character   (gate G1: owner approves the sheets)
   python -I tools/make.py layers [id]    character + overlay layers for every shot (or one)
   python -I tools/make.py stills [id]    layers + Blender stills (first / middle / last frame) + build/stills/sheet.jpg   (gate G2)
@@ -37,7 +37,60 @@ def check():
     print('ok  blender', blender())
     bible = open(os.path.join(ROOT, 'cast', 'CAST_BIBLE.md'), encoding='utf-8').read().split('## Template')[0]  # the blank template at the end may keep its TODOs
     if 'TODO' in bible: print('MISSING cast/CAST_BIBLE.md still has TODO entries (rule C1)'); ok = False
+    probs = likeness_problems(bible)
+    for p in probs: print('LIKENESS', p)
+    ok &= not probs
     sys.exit(0 if ok else 1)
+
+IMG_EXT = ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tga', '.psd')
+def bible_entries(bible):
+    """{NAME: {field: value}} from the '## NAME' sections and their | Field | Value | tables."""
+    out, cur = {}, None
+    for line in bible.splitlines():
+        if line.startswith('## '): cur = out.setdefault(line[3:].strip(), {}); continue
+        if cur is not None and line.startswith('|') and not line.startswith(('| Field', '|---')):
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if len(cells) >= 2: cur[cells[0].lower()] = '|'.join(cells[1:]).strip()
+    return {k: v for k, v in out.items() if v}
+def row(e, key):
+    return next((v for k, v in e.items() if k.startswith(key)), '')
+def likeness_problems(bible):
+    """Rule C2 / docs/CANON_LIKENESS.md: Source declared, canon entries era-locked with >=5 likeness traits and
+    references, sides stated, and nothing but code draws the characters (no raster images in rig/ or blender/)."""
+    import re
+    probs, canon = [], []
+    for name, e in bible_entries(bible).items():
+        src = row(e, 'source').strip('` ')
+        if not src: probs.append(f'{name}: no Source row (original | canon: <franchise> (<title + year>))'); continue
+        if src.lower() == 'original': continue
+        if not re.match(r'canon:\s*\S.*\(\D*\d{4}\D*\)', src, re.I):
+            probs.append(f'{name}: Source must be "original" or "canon: <franchise> (<title + year>)", got "{src}"'); continue
+        canon.append(name)
+        era = row(e, 'era')
+        if not era or era.lower().startswith('n/a'): probs.append(f'{name}: canon entry needs one locked Era / version (L2)')
+        traits = [t.strip() for t in row(e, 'likeness').split(';') if len(t.strip().split()) >= 2]
+        if len(traits) < 5: probs.append(f'{name}: Likeness checklist has {len(traits)} concrete trait(s); need >= 5, separated by ; (L3)')
+        refs = row(e, 'references')
+        if not refs or refs.lower().startswith('n/a'): probs.append(f'{name}: canon entry needs a References row (files in cast/refs/) (L5)')
+        marks = row(e, 'marks')
+        if not re.search(r'\b(left|right|none)\b', marks, re.I): probs.append(f'{name}: Marks row must state LEFT/RIGHT for every mark, or "none" (C7)')
+        if not row(e, 'never'): probs.append(f'{name}: Never row is empty: list the off-canon mistakes to block (L4)')
+    if canon:
+        refdir = os.path.join(ROOT, 'cast', 'refs')
+        if not os.path.isdir(refdir) or not [f for f in os.listdir(refdir) if f.lower().endswith(IMG_EXT)]:
+            probs.append(f'canon character(s) {", ".join(canon)} but no reference images in cast/refs/ (L5)')
+    for top in ('rig', 'blender'):
+        for dp, dns, fns in os.walk(os.path.join(ROOT, top)):
+            dns[:] = [d for d in dns if d not in ('out', '__pycache__', 'node_modules')]
+            for f in fns:
+                if f.lower().endswith(IMG_EXT):
+                    probs.append(f'raster image {os.path.relpath(os.path.join(dp, f), ROOT)}: characters and sets are drawn in code; references go in cast/refs/ (L5)')
+    if canon and not probs:
+        print('G1 likeness review: tick every trait on build/cast/*_sheet.png against cast/refs/, then the silhouette test:')
+        for name, e in bible_entries(bible).items():
+            if name in canon:
+                print(f'  {name}:'); [print(f'    [ ] {t.strip()}') for t in row(e, 'likeness').split(';') if t.strip()]
+    return probs
 
 def cast():
     run(['node', 'tools/export_layers.mjs', '--sheets']); run(['node', 'tools/export_layers.mjs', '--sweep'])
