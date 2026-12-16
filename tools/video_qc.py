@@ -28,7 +28,6 @@ import statistics
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "template"
 W = 192
 
 DEFAULTS = {
@@ -46,32 +45,7 @@ DEFAULTS = {
 }
 
 
-# ───────────────────────────── plan from shots_sNN.tsx ─────────────────────────────
-SHOT_RE = re.compile(r"\{\s*s:\s*([\d.]+)\s*,\s*e:\s*([\d.]+)")
-
-
-def load_plan(src: Path) -> dict:
-    """Parse ShotDef[] files: hard-cut times, soft transitions, planned flash windows (global seconds)."""
-    shots = []
-    for f in sorted(src.glob("shots_s*.tsx")):
-        txt = f.read_text(encoding="utf-8")
-        starts = list(SHOT_RE.finditer(txt))
-        for i, m in enumerate(starts):
-            body = txt[m.start(): starts[i + 1].start() if i + 1 < len(starts) else len(txt)]
-            s, e = float(m.group(1)), float(m.group(2))
-            tr = re.search(r"tr:\s*\{\s*kind:\s*'(\w+)'", body)
-            flashes = [s + float(t) for t in re.findall(r"\{\s*t:\s*([\d.]+)\s*,\s*kind:\s*'(?:flash|negative|hit|crack)'", body)]
-            flashes += [s + float(t) for t in re.findall(r"c\.strike\(\s*'[^']*'\s*,\s*(?:'[^']*'|null)\s*,\s*([\d.]+)", body)]
-            shots.append({"s": s, "e": e, "tr": tr.group(1) if tr else "cut", "flashes": flashes})
-    shots.sort(key=lambda x: x["s"])
-    return {
-        "hard_cuts": [sh["s"] for sh in shots if sh["tr"] == "cut" and sh["s"] > 0],
-        "soft": [(sh["s"], sh["tr"]) for sh in shots if sh["tr"] != "cut" and sh["s"] > 0],
-        "flashes": sorted(t for sh in shots for t in sh["flashes"]),
-        "n_shots": len(shots),
-    }
-
-
+# ───────────────────────────── windowing ─────────────────────────────
 def window_plan(plan: dict, t0: float, t1: float) -> dict:
     """Shift a global plan into a section clip's local time [0, t1 - t0)."""
     inside = lambda t: t0 + 1e-3 < t < t1 - 1e-3  # noqa: E731
@@ -304,18 +278,12 @@ def beats_plan(beats: Path) -> tuple[dict, dict]:
 
 
 def episode_plan(ep: Path) -> tuple[dict, dict]:
-    """(plan, cfg) for an episode dir, or ({...empty}, {}) when no shot files exist.
-    A Loreline 2.5D project (src/beats.json) is read from its beats.json instead."""
-    if (ep / "src" / "beats.json").exists():
-        return beats_plan(ep / "src" / "beats.json")
-    vj = ep / "video.json"
-    vcfg = json.loads(vj.read_text(encoding="utf-8")) if vj.exists() else {}
-    name = vcfg.get("episode") or ep.name
-    src = TEMPLATE / "src" / "episodes" / name
-    plan = load_plan(src) if src.exists() else None
-    if plan and plan["n_shots"] == 0:
-        plan = None
-    return plan, vcfg.get("video_qc", {})
+    """(plan, cfg) for a Blender 2.5D project directory (beats.json or src/beats.json)."""
+    for rel in ("beats.json", Path("src") / "beats.json"):
+        bp = ep / rel
+        if bp.exists():
+            return beats_plan(bp)
+    return None, {}
 
 
 def summary_line(r: dict) -> str:
@@ -331,7 +299,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("mp4")
-    ap.add_argument("--episode", help="project dir: a Loreline 2.5D project (src/beats.json) or projects/<series>/<ep> (video.json + shots_sNN.tsx)")
+    ap.add_argument("--episode", help="Blender 2.5D project dir containing beats.json")
     ap.add_argument("--t0", type=float, help="clip start in global episode seconds (section clips)")
     ap.add_argument("--t1", type=float)
     ap.add_argument("--out", help="directory for hook/phone sheets + report.json")

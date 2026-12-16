@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dev Calder: 2.5D sample (3D motion, flat 2D look)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>const B = { fps: 30, duration: 25 };</script>
+<script src="kit/00_core.js"></script><script src="kit/01_ink.js"></script><script src="kit/02_paint.js"></script><script src="kit/03_shapes.js"></script>
+<script src="kit/04_kit.js"></script><script src="kit/05_flat.js"></script><script src="kit/06_face.js"></script><script src="kit/08_cast.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); renderer.setClearColor(0x000000, 0);
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#efc596', 18, 140);   // distance haze into the painted horizon
+const J = await (await fetch('assets/camera.json')).json();
+const fov = 2 * Math.atan(J.sensor_h / 2 / J.lens);
+const cam = new THREE.PerspectiveCamera(fov * 180 / Math.PI, W / H, 0.05, 200);
+const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);
+const SUN = b2t(...J.sun).normalize();
+
+// ---- flat two-tone paint, exactly the face kit's palette: lit = base, shade (light or cast shadow) = the palette's shadow colour
+const grad = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0, 0, 0, 255, 255, 255, 255]), 10, 1, THREE.RedFormat);
+grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.68 * Math.PI));
+const sun = new THREE.DirectionalLight(0xffffff, 0.32 * Math.PI); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.5, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+const CP = CALDER.pal, INK = new THREE.Color(CP.line).convertSRGBToLinear();
+const OUTLINED = []; const RIM = { value: new THREE.Color('#ffcf9a') };
+function paint(base, sh, outline = true, rimK = 0.6) {
+  const m = new THREE.MeshToonMaterial({ color: base, gradientMap: grad });
+  const uB = new THREE.Color(base), uS = new THREE.Color(sh);
+  m.onBeforeCompile = s => {
+    s.uniforms.uBase = { value: uB }; s.uniforms.uSh = { value: uS }; s.uniforms.uRim = RIM; s.uniforms.uRimK = { value: rimK };
+    s.fragmentShader = 'uniform vec3 uBase; uniform vec3 uSh; uniform vec3 uRim; uniform float uRimK;\n' + s.fragmentShader.replace('#include <opaque_fragment>',
+      `float lit_ = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)) / max(1e-4, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)));
+       float ndl_ = max(dot(normal, directionalLights[0].direction), 0.0);
+       float litM_ = step(0.84, lit_); vec3 col_ = mix(uSh, uBase, litM_);                // two flat tones, like the face kit
+       float fr_ = 1.0 - max(dot(normal, normalize(vViewPosition)), 0.0);
+       outgoingLight = mix(col_, uRim, uRimK * step(0.80, fr_) * (1.0 - litM_));         // thin cool rim on the shadow-side edge only
+       #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => base + sh + rimK;
+  m.userData.outlineParameters = outline ? { thickness: 0.004, color: INK.toArray(), alpha: 1 } : { visible: false };
+  if (outline) OUTLINED.push(m);
+  return m;
+}
+const P_ = CP, dark = (c, k) => '#' + new THREE.Color(c).lerp(new THREE.Color('#3a1e2a'), k).getHexString();
+const MAT = {
+  jacket: paint(P_.jacket.base, P_.jacket.sh), jacket_tee: paint(P_.jacket.base, P_.jacket.sh), pants: paint(P_.pants.base, P_.pants.sh),
+  boots: paint(P_.boots.base, P_.boots.sh), sole: paint('#2a1d14', '#160f0a'), skin: paint(P_.skin.base, P_.skin.sh), neck: paint(P_.skin.base, P_.skin.sh),
+  patch: paint(P_.patch.base, P_.patch.sh), mark: new THREE.MeshBasicMaterial({ color: P_.patch.mark, side: THREE.DoubleSide }),
+  tee: paint(P_.tee.base, P_.tee.sh, false, 0.35), piping: paint('#b5532c', '#7d3519'), zip: paint('#3a2e22', '#241b13', false), jacketdk: paint('#a88f64', '#77603f'),
+  lace: paint('#2a1d14', '#18100b', false), pantsdk: paint('#323c37', '#1d2421'),
+  inkline: (() => { const m = new THREE.MeshBasicMaterial({ color: CP.line }); m.userData.outlineParameters = { visible: false }; return m; })(),
+};
+MAT.mark.userData.outlineParameters = { visible: false };
+const PROPS = ['#b0704a', '#9c6040', '#b0704a', '#a86846', '#9c6040', '#b0704a', '#9c6040', '#a86846', '#9c6040', '#b0704a'];
+function groundTex() {                              // painted desert hardpan: flat base, soft patches, ink-thin cracks, pebbles
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), r = RNG(5);
+  g.fillStyle = '#c8915f'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26; i++) { g.fillStyle = r() < 0.5 ? 'rgba(189,132,86,0.55)' : 'rgba(214,160,112,0.45)'; g.beginPath(); g.ellipse(r() * 512, r() * 512, 30 + r() * 70, 14 + r() * 30, r() * 3, 0, TAU); g.fill(); }
+  g.strokeStyle = 'rgba(122,74,48,0.55)'; g.lineWidth = 1.6; g.lineCap = 'round';
+  for (let i = 0; i < 18; i++) { let x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 60; y += (r() - 0.5) * 60; g.lineTo(x, y); } g.stroke(); }
+  for (let i = 0; i < 120; i++) { g.fillStyle = r() < 0.5 ? 'rgba(140,90,60,0.6)' : 'rgba(230,190,140,0.6)'; g.beginPath(); g.arc(r() * 512, r() * 512, 1 + r() * 2.2, 0, TAU); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const FLOOR = new THREE.MeshToonMaterial({ map: groundTex(), gradientMap: grad }); FLOOR.userData.outlineParameters = { visible: false };
+// the 3D head is replaced by the face kit: it stays in the scene only to cast its shadow (jaw shadow on the neck, head on the floor)
+const SHADOW_ONLY = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); SHADOW_ONLY.userData.outlineParameters = { visible: false };
+const HEAD_PARTS = /^(head|hair)(_?\d+)?$/, FACE_PARTS = /^(nose|ear\d*|white[LR]?|irisd[LR]?|pupil[LR]?|spec[LR]?|lash[LR]?|browm[LR]?|scar|mouth)(_?\d+)?$/;
+
+const gltf = await new GLTFLoader().loadAsync('assets/eli.glb');
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return;
+  const nm = o.name.replace(/[._]/g, '');
+  if (HEAD_PARTS.test(o.name) || HEAD_PARTS.test(nm)) { o.material = SHADOW_ONLY; o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; return; }
+  if (FACE_PARTS.test(o.name) || FACE_PARTS.test(nm) || (o.parent && FACE_PARTS.test(o.parent.name))) { o.visible = false; return; }
+  const arr = Array.isArray(o.material) ? o.material : [o.material];
+  const pick = m => { const b = m.name.replace(/\.\d+$/, '');
+    if (b === 'floor') return FLOOR;
+    if (b.startsWith('propm')) { const c = PROPS[+b.slice(5)] || '#555'; return MAT[b] || (MAT[b] = paint(c, dark(c, 0.45), true, 0.25)); }
+    return MAT[b] || paint('#ff00ff', '#880088'); };
+  const mm = arr.map(pick); o.material = Array.isArray(o.material) ? mm : mm[0];
+  o.castShadow = !arr.some(m => m.name === 'floor'); o.receiveShadow = true; o.frustumCulled = false;
+  if (arr.some(m => m.name === 'floor')) {
+    o.scale.set(8, 1, 8); const p = o.geometry.attributes.position, uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) { uv[2 * i] = p.getX(i) * 8 / 5; uv[2 * i + 1] = p.getZ(i) * 8 / 5; }   // a 5 m painted tile
+    o.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+});
+scene.add(gltf.scene); window.__scene = gltf.scene;
+const mixer = new THREE.AnimationMixer(gltf.scene);
+for (const clip of gltf.animations) mixer.clipAction(clip).play();
+const effect = new OutlineEffect(renderer, { defaultThickness: 0.004, defaultColor: INK.toArray(), defaultAlpha: 1 });
+
+// ---- face kit drive: expression timeline (kit names), blinks, talk, gaze from the 3D run
+const MAP = { neutral: 'neutral', happy: 'smile', grin: 'laugh', surprised: 'surprised', angry: 'angry', sad: 'sad', smug: 'smug', wink: 'smile', determined: 'determined' };
+function exprAt(t) { const X_ = n => expr(MAP[n] || n); let out = X_(J.face_keys[0][1]); for (const [a, n] of J.face_keys) if (a <= t) out = mixExpr(out, X_(n), E.io2(clamp((t - a) / 0.28))); return out; }
+function blinkAt(t) { let v = 0; for (const b of J.blinks) { const u = (t - b) / 0.16; if (u >= 0 && u <= 1) v = Math.max(v, Math.pow(Math.sin(Math.PI * u), 0.7)); } return v; }
+const ss = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+function talkAt(t) {
+  let w = 0; for (const [a, b] of J.talk) w = Math.max(w, ss(a, a + 0.1, t) * (1 - ss(b - 0.1, b, t)));
+  if (w <= 0) return null;
+  const syl = 0.5 + 0.5 * Math.sin(t * TAU * 4.3 + 1.7 * Math.sin(t * 7.1)), v = w * (0.25 + 0.75 * syl) * (0.6 + 0.4 * Math.abs(Math.sin(t * 1.9)));
+  return { mo: 0.55 * v, mw: 0.1 - 0.3 * v, te: 0.5 };
+}
+const UNITS_PER_M = 1133;                      // 8-head figure: head 0.225 m                      // face-kit head units per metre (skull top -156 .. chin 116 = 0.236 m)
+const CH = { pal: CP, hairBack: CALDER.hairBack, hairFront: CALDER.hairFront, hairline: CALDER.hairline };
+const focalPx = H / 2 / Math.tan(fov / 2);
+const MESA = [0, 1, 2].map(k => { const r = RNG(31 + k), pts = []; let x = 0;
+  while (x < 4200) { const w = 120 + r() * 380, hgt = (k === 0 ? 70 : k === 1 ? 110 : 60) * (0.5 + r()), flat = r() < 0.6;
+    pts.push([x, 0], [x + w * 0.12, -hgt * (flat ? 1 : 0.6)], [x + w * (flat ? 0.88 : 0.5), -hgt], [x + w, 0]); x += w * (0.7 + r() * 0.5); }
+  return pts; });
+const MESA_COL = ['#e2ad84', '#cc8d64', '#b26f4c'], MESA_K = [0.15, 0.3, 0.5];
+function paintSky(g) {
+  const f = new THREE.Vector3(); cam.getWorldDirection(f); const head = Math.atan2(f.x, -f.z);
+  const fl = new THREE.Vector3(f.x, 0, f.z).normalize(), far = cam.position.clone().addScaledVector(fl, 5000); far.y = 0;
+  const hz = clamp((1 - far.project(cam).y) / 2 * H, -400, H + 400);
+  const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#d47e52'); sky.addColorStop(0.55, '#eba071'); sky.addColorStop(1, '#f6d3a0');
+  g.fillStyle = sky; g.fillRect(0, 0, W, Math.max(0, hz) + 2); g.fillStyle = '#efc596'; g.fillRect(0, hz, W, H - hz);
+  const sd = SUN.clone().negate(); if (sd.dot(f) > 0) { const q = cam.position.clone().addScaledVector(sd, 1000).project(cam), sx = (q.x + 1) / 2 * W, sy = (1 - q.y) / 2 * H;
+    const gl = g.createRadialGradient(sx, sy, 0, sx, sy, 420); gl.addColorStop(0, 'rgba(255,240,205,0.95)'); gl.addColorStop(0.08, 'rgba(255,228,180,0.7)'); gl.addColorStop(1, 'rgba(255,200,150,0)');
+    g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+  MESA.forEach((pts, k) => {                                     // far to near; each layer slides with the heading at its own rate
+    const off = ((-head * focalPx * (0.6 + MESA_K[k]) % 4200) + 4200) % 4200, sc = 1 + k * 0.25;
+    g.fillStyle = MESA_COL[k];
+    for (const base of [-off, 4200 - off]) { g.beginPath(); g.moveTo(base, hz + 2); pts.forEach(([x, y]) => g.lineTo(base + x, hz + y * sc)); g.lineTo(base + 4200, hz + 2); g.closePath(); g.fill(); }
+    if (k === 2) { g.strokeStyle = 'rgba(90,46,30,0.35)'; g.lineWidth = 1.2; for (const base of [-off, 4200 - off]) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(base + x, hz + y * sc) : g.moveTo(base + x, hz + y * sc)); g.stroke(); } }
+  });
+  const hzG = g.createLinearGradient(0, hz - 60, 0, hz + 30); hzG.addColorStop(0, 'rgba(246,211,160,0)'); hzG.addColorStop(1, 'rgba(246,211,160,0.75)'); g.fillStyle = hzG; g.fillRect(0, hz - 60, W, 90);
+}
+
+window.FRAMES = J.frames;
+window.renderFrame = f => {
+  const t0 = (f - 1) / J.fps, c = J.cam[f - 1], h0 = J.head[f - 1];
+  // characters on twos in wide shots; on ones in close-ups (fast head turns there must stay smooth: rule C9)
+  const dist = b2t(c[0], c[1], c[2]).distanceTo(b2t(h0[0], h0[1], h0[2]));
+  const t = dist > 3.5 ? Math.floor(t0 * 15 + 1e-6) / 15 : t0, fs = Math.min(J.frames, Math.round(t * J.fps) + 1), h = J.head[fs - 1];
+  mixer.setTime(t);
+  cam.position.copy(b2t(c[0], c[1], c[2])); const tg = b2t(c[3], c[4], c[5]); cam.lookAt(tg); cam.updateMatrixWorld();
+  sun.target.position.copy(tg); sun.position.copy(tg).addScaledVector(SUN, -25); sun.target.updateMatrixWorld();
+  // head in camera space
+  const inv = cam.matrixWorldInverse, anc = b2t(h[0], h[1], h[2]).addScaledVector(b2t(h[6], h[7], h[8]), -0.014), v = anc.clone().applyMatrix4(inv), depth = -v.z;
+  const s = focalPx / depth / UNITS_PER_M;
+  const zq = v.clone().negate().normalize(), xq = new THREE.Vector3(0, 1, 0).cross(zq).normalize(), yq = zq.clone().cross(xq);
+  const fc = b2t(h[3], h[4], h[5]).transformDirection(inv), uc = b2t(h[6], h[7], h[8]).transformDirection(inv);
+  const yaw = Math.atan2(fc.dot(xq), fc.dot(zq)), pitch = Math.atan2(-fc.dot(yq), Math.hypot(fc.dot(xq), fc.dot(zq)));
+  const roll = Math.atan2(uc.dot(xq), uc.dot(yq));
+  const sp = anc.clone().project(cam), x = (sp.x + 1) / 2 * W, y = (1 - sp.y) / 2 * H;
+  // body ink matches the face kit's ink at the head's scale (2.8 units)
+  for (const m of OUTLINED) m.userData.outlineParameters.thickness = 2.8 * s / 540;
+  const gl_ = renderer.getContext(), px_ = new Uint8Array(4);
+  for (let tries = 0; tries < 4; tries++) {                       // the ground always fills the bottom row: if it is empty the GPU frame was not ready, draw again
+    renderer.setClearColor(0x000000, 0); renderer.clear(true, true, true); effect.render(scene, cam); gl_.finish();
+    gl_.readPixels(W >> 1, 4, 1, 1, gl_.RGBA, gl_.UNSIGNED_BYTE, px_); if (px_[3] > 0) break;
+  }
+  window.GLOK = px_[3] > 0;
+  CTX.setTransform(1, 0, 0, 1, 0, 0); CTX.globalAlpha = 1; CTX.clearRect(0, 0, W, H); paintSky(CTX); CTX.drawImage(renderer.domElement, 0, 0);
+  const sunC = SUN.clone().transformDirection(inv), L = sunC.x > 0 ? -1 : 1;
+  const gz = J.gaze[fs - 1];
+  if (!window.NOFACE) face(CTX, x, y, s, CH, { yaw, pitch: clamp(pitch, -0.25, 0.25), roll, L, expr: exprAt(t), blink: blinkAt(t), talk: talkAt(t), gaze: [clamp(gz[0] * 2.2, -1, 1), clamp(gz[1] * 2, -1, 1)] });
+  const pt = v3 => { const q = v3.project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  const top = pt(anc.clone().addScaledVector(b2t(h[6], h[7], h[8]), 0.16)), gnd = pt(b2t(h[0], h[1], 0));
+  window.LAST = { yaw, pitch, roll, s, x, y, box: [Math.round(x - (gnd[1] - top[1]) * 0.32), Math.round(top[1] - 10), Math.round(x + (gnd[1] - top[1]) * 0.32), Math.round(gnd[1] + 12)] };
+  return true;
+};
+window.__dbg = { cam, effect, scene, renderer, THREE }; window.READY = true;
+</script></body></html>

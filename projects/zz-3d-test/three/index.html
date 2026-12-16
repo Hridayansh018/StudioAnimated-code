@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Eli 3D - three.js toon</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1b2236');
+const camJ = await (await fetch('assets/camera.json')).json();
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(camJ.sensor_h / 2 / camJ.lens) * 180 / Math.PI, W / H, 0.05, 200);
+const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);          // Blender Z-up -> three Y-up
+
+// toon: two bands. Shadow band = ambient only (0.68), lit band adds the sun (0.32): lit = full colour.
+const grad = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0, 0, 0, 255, 255, 255, 255]), 10, 1, THREE.RedFormat);
+grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.68 * Math.PI));
+const sun = new THREE.DirectionalLight(0xffffff, 0.32 * Math.PI); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.5, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+const SUN = b2t(...camJ.sun).normalize();
+
+const COL = { skin: '#c48d68', hair: '#2b2425', jacket: '#3f4b39', jacket_tee: '#3f4b39', tee: '#4a4f58', pants: '#2f343e', boots: '#5a3f2c', sole: '#241a14',
+  patch: '#b89a4a', neck: '#a46c50', eyewhite: '#ece4d8', iris: '#4c2f1f', pupil: '#120a07', spec: '#ffffff', lash: '#150e0f', brow: '#1f1819', mouth: '#3a1614', scar: '#dcae8c', mark: '#2a3a2c' };
+const PROPS = ['#6b5a48', '#5d4e3f', '#6b5a48', '#5d4e3f', '#6b5a48', '#5d4e3f', '#4a556b', '#4a556b', '#4a556b', '#4a556b', '#2f3850'];
+const FLAT = new Set(['eyewhite', 'iris', 'pupil', 'spec', 'lash', 'brow', 'mouth', 'scar', 'mark']);
+function checker() {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#3a4560'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#434f6c'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(20, 20); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const mats = {};
+function matFor(name) {
+  if (mats[name]) return mats[name];
+  let m, base = name.replace(/\.\d+$/, '');
+  if (FLAT.has(base)) { m = new THREE.MeshBasicMaterial({ color: COL[base], side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.userData.outlineParameters = { visible: false }; }
+  else if (base === 'floor') { m = new THREE.MeshToonMaterial({ map: checker(), gradientMap: grad }); m.userData.outlineParameters = { visible: false }; }
+  else if (base.startsWith('propm')) m = new THREE.MeshToonMaterial({ color: PROPS[+base.slice(5)] || '#555', gradientMap: grad });
+  else m = new THREE.MeshToonMaterial({ color: COL[base] || '#ff00ff', gradientMap: grad });
+  if (!FLAT.has(base) && base !== 'floor') m.userData.outlineParameters = { thickness: base === 'hair' || base === 'skin' ? 0.013 : 0.015, color: [0.02, 0.012, 0.014] };
+  return (mats[name] = m);
+}
+
+const gltf = await new GLTFLoader().loadAsync('assets/eli.glb');
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return;
+  const arr = Array.isArray(o.material) ? o.material : [o.material];
+  const nm = arr.map(m => matFor(m.name)); o.material = Array.isArray(o.material) ? nm : nm[0];
+  const flat = arr.every(m => FLAT.has(m.name.replace(/\.\d+$/, '')));
+  o.castShadow = !flat && !arr.some(m => m.name === 'floor'); o.receiveShadow = !flat;
+  o.frustumCulled = false;
+  if (arr.some(m => m.name === 'floor')) {             // the floor has no UVs: map x/z metres
+    const p = o.geometry.attributes.position, uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) { uv[2 * i] = (p.getX(i) + 20) / 40; uv[2 * i + 1] = (p.getZ(i) + 20) / 40; }
+    o.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+});
+scene.add(gltf.scene);
+const mixer = new THREE.AnimationMixer(gltf.scene);
+for (const clip of gltf.animations) mixer.clipAction(clip).play();
+const effect = new OutlineEffect(renderer, { defaultThickness: 0.0045, defaultColor: [0.07, 0.047, 0.05], defaultAlpha: 1 });
+
+window.FRAMES = camJ.frames;
+window.renderFrame = f => {           // f is 1-based, like Blender
+  const c = camJ.cam[f - 1]; mixer.setTime((f - 1) / camJ.fps);
+  cam.position.copy(b2t(c[0], c[1], c[2])); const tg = b2t(c[3], c[4], c[5]); cam.lookAt(tg);
+  sun.target.position.copy(tg); sun.position.copy(tg).addScaledVector(SUN, -25); sun.target.updateMatrixWorld();
+  effect.render(scene, cam);
+  return true;
+};
+const gl = renderer.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info');
+window.GPU = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
+window.READY = true;
+</script></body></html>

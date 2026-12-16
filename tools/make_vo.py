@@ -232,17 +232,9 @@ def join_parts(vdir: Path, cfg: dict | None = None):
     got = dur_s(out_mp3)
     if abs(got - expected) > 0.5:
         sys.exit(f"join length {got:.2f}s != expected {expected:.2f}s (parts + gaps); check the part files")
-    engine = (vdir / "src" / "beats.json").exists()  # a Loreline 2.5D project (animation skill/loreline25d)
-    if engine:
-        print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s)")
-    else:
-        pub = ROOT / "template" / "public"
-        pub.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(out_mp3, pub / "voice.mp3")
-        print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s) & copied to {pub / 'voice.mp3'}")
+    beats_root = (vdir / "beats.json").exists() or (vdir / "src" / "beats.json").exists()
+    print(f"joined {len(files)} parts -> {out_mp3} ({dur_s(out_mp3):.2f}s)")
 
-    # Keep the non-spoken [SFX:/VFX:/CAM:] cues with approximate VO times so template/src/episodes/<episode>/cues.json
-    # can be authored from them (snap each to its exact impact frame there).
     mix = load_json_safe(vdir / "mix.json")
     offset = float(mix.get("vo_offset_s", 0.0))
     starts, t = {}, offset
@@ -260,16 +252,8 @@ def join_parts(vdir: Path, cfg: dict | None = None):
     (vdir / "audio" / "script_cues.json").write_text(json.dumps(cues, indent=2), encoding="utf-8")
     print(f"{len(cues)} script cue(s) -> {vdir / 'audio' / 'script_cues.json'}")
 
-    if engine:
+    if beats_root:
         write_engine_captions(vdir, files, starts, cfg)
-        return
-    # Lip-sync envelope for the scenes (kit.voiceMouth)
-    cfg_v = load_json_safe(vdir / "video.json")
-    ep_src = ROOT / "template" / "src" / "episodes" / (cfg_v.get("episode") or vdir.name)
-    ep_src.mkdir(parents=True, exist_ok=True)
-    rms_out = ep_src / "rms.json"
-    subprocess.run([sys.executable, "-I", str(ROOT / "template" / "tools" / "make_rms.py"),
-                    str(out_mp3), str(rms_out), "--offset", str(offset)], check=True)
 
 
 def write_engine_captions(vdir: Path, files: list, starts: dict, cfg: dict):
@@ -310,9 +294,15 @@ def write_engine_captions(vdir: Path, files: list, starts: dict, cfg: dict):
             a, cum = cum, cum + w
             s0, s1 = wall(speech * a / W + 1e-3), wall(speech * cum / W)
             out.append({"s": round(starts[f.stem] + s0, 2), "e": round(starts[f.stem] + s1 + 0.25, 2), "t": sent})
-    dst = vdir / "src" / "15_vo.js"
-    dst.write_text("'use strict';\n// written by tools/make_vo.py --join: narration captions timed to audio/vo.mp3 (do not edit by hand)\n"
-                   f"const VO = {json.dumps(out, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
+    if (vdir / "web").exists():
+        dst = vdir / "web" / "assets" / "vo_captions.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        dst = vdir / "src" / "15_vo.js"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text("'use strict';\n// written by tools/make_vo.py --join: narration captions timed to audio/vo.mp3 (do not edit by hand)\n"
+                       f"const VO = {json.dumps(out, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
     print(f"{len(out)} caption line(s) -> {dst}")
 
 

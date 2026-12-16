@@ -1,0 +1,13 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const require = createRequire('D:/StudioAnimated-code/projects/loreline-facekit-cinematic/package.json'); const { chromium } = require('playwright');
+const ROOT = 'D:/StudioAnimated-code/projects/zz-3d-test/three';
+const T = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = q.url.split('?')[0]; fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const b = await chromium.launch({ args: ['--use-angle=d3d11', '--enable-gpu'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+p.on('pageerror', e => console.log('ERR', e.message));
+await p.goto(`http://localhost:${srv.address().port}/hybrid.html`); await p.waitForFunction(() => window.READY);
+const names = await p.evaluate(() => { window.NOFACE = true; window.renderFrame(+(new URLSearchParams('f=1').get('f'))); return 1; });
+const url = await p.evaluate(() => document.getElementById('c').toDataURL('image/jpeg', 0.9));
+fs.writeFileSync('../build/dbg_noface.jpg', Buffer.from(url.split(',')[1], 'base64'));
+console.log(await p.evaluate(() => { const out = []; window.__scene?.traverse?.(o => o.isMesh && o.visible && out.push(o.name)); return out.join(' '); }));
+await b.close(); srv.close();

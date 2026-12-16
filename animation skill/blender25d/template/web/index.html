@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Blender 2.5D Anime Cel Render</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>const B = { fps: 30, duration: 14 };</script>
+<script src="kit/00_core.js"></script><script src="kit/01_ink.js"></script><script src="kit/02_paint.js"></script>
+<script src="kit/03_shapes.js"></script><script src="kit/04_kit.js"></script><script src="kit/05_flat.js"></script>
+<script src="kit/06_face.js"></script><script src="cast.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { createCelRenderer, addCelLights, createCelPainter, loadCelScene } from './kit/09_cel3d.js';
+import { createCoastalBackdrop } from './kit/10_sky25d.js';
+
+const { renderer, grad, inkCol, effect } = createCelRenderer(W, H);
+const scene = new THREE.Scene();
+scene.fog = null;
+
+const J = await (await fetch('assets/camera.json')).json();
+const fov = 2 * Math.atan(J.sensor_h / 2 / J.lens);
+const cam = new THREE.PerspectiveCamera(fov * 180 / Math.PI, W / H, 0.05, 200);
+const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);
+const SUN = b2t(...J.sun).normalize();
+
+const { sun } = addCelLights(scene);
+const painter = createCelPainter(grad, inkCol, '#ffe8b8');
+const { paint, outlined } = painter;
+
+// Replace / extend materials per story palette (all muted, grounded tones — no neon)
+const MAT = {
+  kai_skin: paint('#dcb092', '#b38268', true, 0.14, 0.0),
+  kai_skin_sh: paint('#b38268', '#93654e', true, 0.10, 0.0),
+  kai_hair: paint('#3a322d', '#211c19', true, 0.16, 0.32),
+  kai_shirt: paint('#2b4252', '#182733', true, 0.14, 0.18),
+  kai_leather: paint('#5e402e', '#3b261a', true, 0.15, 0.30),
+  kai_pants: paint('#2d313b', '#1a1d25', true, 0.13, 0.15),
+  kai_boot: paint('#1d1f26', '#0f1015', true, 0.14, 0.30),
+  kai_glove: paint('#202229', '#111217', true, 0.12, 0.24),
+  mira_skin: paint('#e5c3b0', '#ba8e7c', true, 0.14, 0.0),
+  mira_hair: paint('#26202c', '#131018', true, 0.16, 0.38),
+  mira_dress: paint('#386b64', '#20423e', true, 0.16, 0.22),
+  mira_tights: paint('#282630', '#16151c', true, 0.12, 0.16),
+  mira_boot: paint('#1d1d24', '#0e0e13', true, 0.15, 0.35),
+  mira_leather: paint('#24222b', '#121117', true, 0.14, 0.30),
+  mira_glove: paint('#1c1c23', '#0d0d12', true, 0.12, 0.25),
+  palm_trunk: paint('#875c3a', '#593a22', true, 0.10, 0.0),
+  palm_leaf: paint('#2d8f44', '#1b5e2e', true, 0.12, 0.12),
+  wood: paint('#a6784c', '#734f2e', true, 0.10, 0.0),
+  rock: paint('#9c8e7c', '#6b6054', true, 0.08, 0.0),
+};
+
+const { gltf, mixer, contactShadows } = await loadCelScene('assets/scene.glb', scene, painter, MAT, J.actors);
+window.__scene = gltf.scene;
+
+function exprAt(keys, t) {
+  let out = expr(keys[0][1]);
+  for (const [a, n] of keys) if (a <= t) out = mixExpr(out, expr(n), E.io2(clamp((t - a) / 0.28)));
+  return out;
+}
+function blinkAt(blinks, t) {
+  let v = 0;
+  for (const b of blinks) { const u = (t - b) / 0.16; if (u >= 0 && u <= 1) v = Math.max(v, Math.pow(Math.sin(Math.PI * u), 0.7)); }
+  return v;
+}
+
+const focalPx = H / 2 / Math.tan(fov / 2);
+const paintSky = createCoastalBackdrop(0);
+
+window.FRAMES = J.frames;
+window.renderFrame = f => {
+  const t = (f - 1) / J.fps, c = J.cam[f - 1];
+  mixer.setTime(t);
+
+  for (const [id, A] of Object.entries(J.actors)) {
+    const h = A.head[f - 1];
+    contactShadows[id].position.copy(b2t(h[0], h[1], 0.004));
+  }
+
+  const cPos = b2t(c[0], c[1], c[2]);
+  const actorDists = Object.values(J.actors).map(a => cPos.distanceTo(b2t(a.head[f - 1][0], a.head[f - 1][1], a.head[f - 1][2])));
+  const minDist = actorDists.length ? Math.min(...actorDists) : 4.0;
+  cam.position.copy(cPos);
+  const tg = b2t(c[3], c[4], c[5]);
+  cam.lookAt(tg);
+  cam.updateMatrixWorld();
+  sun.target.position.copy(tg);
+  sun.position.copy(tg).addScaledVector(SUN, -25);
+  sun.target.updateMatrixWorld();
+
+  for (const m of outlined) m.userData.outlineParameters.thickness = clamp(0.0024 * minDist, 0.0016, 0.0055);
+
+  const gl_ = renderer.getContext(), px_ = new Uint8Array(4);
+  for (let tries = 0; tries < 4; tries++) {
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear(true, true, true);
+    effect.render(scene, cam);
+    gl_.finish();
+    gl_.readPixels(W >> 1, 4, 1, 1, gl_.RGBA, gl_.UNSIGNED_BYTE, px_);
+    if (px_[3] > 0) break;
+  }
+  window.GLOK = px_[3] > 0;
+
+  CTX.setTransform(1, 0, 0, 1, 0, 0);
+  CTX.globalAlpha = 1;
+  CTX.clearRect(0, 0, W, H);
+  paintSky(CTX, cam, SUN, t, W, H, focalPx);
+  CTX.drawImage(renderer.domElement, 0, 0);
+
+  const inv = cam.matrixWorldInverse;
+  const sunC = SUN.clone().transformDirection(inv), L = sunC.x > 0 ? -1 : 1;
+  const heads = [];
+  for (const [id, A] of Object.entries(J.actors)) {
+    const h = A.head[f - 1];
+    const anc = b2t(h[0], h[1], h[2]);
+    const v = anc.clone().applyMatrix4(inv), depth = -v.z;
+    if (depth < 0.25) continue;
+    const s = focalPx / depth / (A.units_per_m || 1150);
+    const zq = v.clone().negate().normalize(), xq = new THREE.Vector3(0, 1, 0).cross(zq).normalize(), yq = zq.clone().cross(xq);
+    const fc = b2t(h[3], h[4], h[5]).transformDirection(inv), uc = b2t(h[6], h[7], h[8]).transformDirection(inv);
+    const yaw = Math.atan2(fc.dot(xq), fc.dot(zq)), pitch = Math.atan2(-fc.dot(yq), Math.hypot(fc.dot(xq), fc.dot(zq)));
+    const roll = Math.atan2(uc.dot(xq), uc.dot(yq));
+    const sp = anc.clone().project(cam), x = (sp.x + 1) / 2 * W, y = (1 - sp.y) / 2 * H;
+    heads.push({ id, A, depth, s, x, y, yaw, pitch, roll, gz: A.gaze[f - 1] });
+  }
+  heads.sort((a, b) => b.depth - a.depth);
+  if (!window.NOFACE) {
+    for (const h of heads) {
+      if (!CAST[h.id]) continue;
+      face(CTX, h.x, h.y, h.s, CAST[h.id], {
+        yaw: h.yaw, pitch: clamp(h.pitch, -0.25, 0.25), roll: h.roll, L,
+        expr: exprAt(h.A.face_keys, t), blink: blinkAt(h.A.blinks, t),
+        gaze: [clamp(h.gz[0] * 2.2, -1, 1), clamp(h.gz[1] * 2.0, -1, 1)],
+      });
+    }
+  }
+  return true;
+};
+window.__dbg = { cam, effect, scene, renderer, THREE };
+window.READY = true;
+</script></body></html>

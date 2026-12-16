@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#555;display:flex;height:100vh}div{flex:1;position:relative;overflow:hidden}img{position:absolute;max-width:none}
+.g{position:absolute;left:0;right:0;border-top:1px solid rgba(255,255,0,.7)}</style></head><body><div id="a"><img id="ia"></div><div id="b"><img id="ib"></div>
+<script>
+// ?a=url&ac=x0,y0,x1,y1&b=url&bc=x0,y0,x1,y1 : crop each image to its box and fit it to half the screen; yellow lines split the height in 8ths (head counts)
+const q = new URLSearchParams(location.search);
+function put(id, img, url, crop) {
+  const el = document.getElementById(id), im = document.getElementById(img); im.onload = () => {
+    const [x0, y0, x1, y1] = (crop || `0,0,${im.naturalWidth},${im.naturalHeight}`).split(',').map(Number), W = el.clientWidth, H = el.clientHeight;
+    const k = Math.min(W / (x1 - x0), H / (y1 - y0)); im.style.width = im.naturalWidth * k + 'px'; im.style.left = (W - (x1 - x0) * k) / 2 - x0 * k + 'px'; im.style.top = -y0 * k + 'px';
+    if (q.get('lines')) for (let i = 1; i < 8; i++) { const d = document.createElement('div'); d.className = 'g'; d.style.top = (y1 - y0) * k * i / 8 + 'px'; el.appendChild(d); }
+  }; im.src = url;
+}
+put('a', 'ia', q.get('a'), q.get('ac')); put('b', 'ib', q.get('b'), q.get('bc'));
+</script></body></html>

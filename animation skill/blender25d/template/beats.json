@@ -1,0 +1,12 @@
+{
+  "title": "First Step",
+  "duration": 14.0,
+  "fps": 30,
+  "tone": { "humor": "light" },
+  "shots": [
+    { "name": "wide_arrival", "at": 0.0 },
+    { "name": "kai_close", "at": 5.5 },
+    { "name": "two_shot_standoff", "at": 10.0 }
+  ],
+  "cues": {}
+}

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "zz3d-static", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "--directory", "projects/zz-3d-test"], "port": 8765 }
+  ]
+}
